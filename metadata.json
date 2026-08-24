@@ -1,0 +1,8 @@
+{
+  "name": "Omni Cowork Studio",
+  "description": "Omni Cowork Studio — Multimodal AI Intelligence & Workspace platform architected by Le van Su (Vietnam), powered by Google Gemini 3.7.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
