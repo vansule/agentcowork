@@ -46,7 +46,7 @@ export const RealtimeRadarBar: React.FC<RealtimeRadarBarProps> = ({
 
       const data = await res.json();
       if (!res.ok || data.error) {
-        throw new Error(data.error || (lang === 'en' ? 'Error scanning new strategy' : 'Lỗi khi quét bí quyết mới'));
+        throw new Error(data.message || data.error || (lang === 'en' ? 'Error scanning new strategy' : 'Lỗi khi quét bí quyết mới'));
       }
 
       setScanMessage(lang === 'en' 
@@ -56,8 +56,7 @@ export const RealtimeRadarBar: React.FC<RealtimeRadarBarProps> = ({
         setScanMessage(null);
       }, 4000);
     } catch (err: any) {
-      console.error(err);
-      setScanMessage(lang === 'en' ? `Scan error: ${err.message}` : `Lỗi quét: ${err.message}`);
+      setScanMessage(lang === 'en' ? `Notification: ${err.message}` : `Thông báo: ${err.message}`);
       setTimeout(() => setScanMessage(null), 4000);
     } finally {
       setIsScanning(false);

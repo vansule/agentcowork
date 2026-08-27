@@ -203,7 +203,7 @@ Hãy phản hồi theo ĐỊNH DẠNG JSON HỢP LỆ DUY NHẤT (không bọc t
 }`;
 
     try {
-      const response = await apiFetch('/api/chat', {
+      const response = await apiFetch('/api/gemini/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -213,7 +213,11 @@ Hãy phản hồi theo ĐỊNH DẠNG JSON HỢP LỆ DUY NHẤT (không bọc t
       });
 
       const data = await response.json();
-      const rawText = data.response || data.content || '';
+      if (!response.ok || data.error) {
+        throw new Error(data.message || data.error || 'Lỗi từ Gemini AI');
+      }
+
+      const rawText = data.response || data.reply || data.content || '';
 
       // Extract JSON from response
       let parsed: any = null;

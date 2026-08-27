@@ -245,6 +245,18 @@ export interface Translations {
   industryFilterFinance: string;
   industryFilterProcurement: string;
   industryFilterEducation: string;
+  industryFilterHealthcare: string;
+  industryFilterTechArchitecture: string;
+  industryFilterSupplyChain: string;
+  industrySendToCowork: string;
+  industryExportMd: string;
+  industryExportAllMatrix: string;
+  industryTierExecutive: string;
+  industryTierSpecialist: string;
+  industryTierOperational: string;
+  industryStandardLabel: string;
+  industryFollowUpChainsLabel: string;
+  industryModelEngineLabel: string;
   industryTemplateList: string;
   industryCustomizeTitle: string;
   industryCompiledLabel: string;
@@ -348,7 +360,7 @@ export const translations: Record<Language, Translations> = {
     coworkVirtualTeamTitle: 'Đội Ngũ Chuyên Gia Ảo (Virtual Team)',
     coworkVirtualTeamDesc: 'Chọn phong cách và góc nhìn phân tích theo đúng nhu cầu chuyên môn:',
     coworkCustomQueryLabel: 'Yêu Cầu Hoặc Câu Hỏi Cụ Thể Về Thư Mục:',
-    coworkCustomQueryPlaceholder: "Ví dụ: 'Kiểm tra luồng đăng nhập trong auth.py', 'Tính tổng doanh thu từ các file csv', 'Phân tích các lỗ hổng bảo mật...'",
+    coworkCustomQueryPlaceholder: "💡 Gợi ý viết lệnh (Prompt) hiệu quả:\n- 🎯 Hành động cụ thể: 'Tìm và khắc phục lỗ hổng SQL Injection trong file...' hoặc 'Tối ưu hóa vòng lặp tính toán...'\n- 🎭 Bối cảnh / Vai trò: 'Dưới góc độ Giám đốc Tài chính, hãy phân tích bảng dòng tiền...'\n- 📊 Định dạng đầu ra: 'Lập bảng so sánh ưu/nhược điểm', 'Viết dưới dạng báo cáo Executive Summary ngắn gọn...'",
     coworkAnalyzeBtn: 'Bóc Tách Dữ Liệu & Tổng Hợp',
     coworkAnalyzingBtn: 'Omni Engine đang đối soát toàn bộ thư mục...',
     coworkShareReport: 'Chia sẻ báo cáo',
@@ -532,6 +544,18 @@ export const translations: Record<Language, Translations> = {
     industryFilterFinance: 'Tài Chính & Thẩm Định BCTC',
     industryFilterProcurement: 'Đấu Thầu & Quản Lý Dự Án',
     industryFilterEducation: 'Giáo Dục & Đào Tạo',
+    industryFilterHealthcare: 'Y Tế & Dược Sinh Học',
+    industryFilterTechArchitecture: 'Kiến Trúc Cloud & An Ninh',
+    industryFilterSupplyChain: 'Chuỗi Cung Ứng & Sản Xuất',
+    industrySendToCowork: 'Đưa Vào Thẩm Định Đa Tệp',
+    industryExportMd: 'Xuất Báo Cáo (.md)',
+    industryExportAllMatrix: 'Xuất Toàn Bộ Ma Trận (.md)',
+    industryTierExecutive: 'Cấp Điều Hành (Executive)',
+    industryTierSpecialist: 'Cấp Chuyên Gia (Specialist)',
+    industryTierOperational: 'Cấp Vận Hành (Operations)',
+    industryStandardLabel: 'Chuẩn Tuân Thủ:',
+    industryFollowUpChainsLabel: 'Chuỗi Phân Tích Mở Rộng:',
+    industryModelEngineLabel: 'Mô Hình Trực Thi:',
     industryTemplateList: 'Mẫu Prompt Chuyên Ngành:',
     industryCustomizeTitle: 'Tùy Biến Thông Số Thực Chiến:',
     industryCompiledLabel: 'Prompt Đã Tinh Chỉnh:',
@@ -633,7 +657,7 @@ export const translations: Record<Language, Translations> = {
     coworkVirtualTeamTitle: 'Virtual Team & Specialized Roles',
     coworkVirtualTeamDesc: 'Select an expert persona to tailor the analytical framework and deliverables:',
     coworkCustomQueryLabel: 'Specific Directives or Workspace Query:',
-    coworkCustomQueryPlaceholder: "e.g., 'Audit authentication flow in auth.py', 'Calculate total revenue from CSV files', 'Identify unoptimized functions...'",
+    coworkCustomQueryPlaceholder: "💡 Prompt Engineering Tips:\n- 🎯 Specific Action: 'Find and fix SQL Injection vulnerabilities in...' or 'Optimize the calculation loop...'\n- 🎭 Context / Role: 'Acting as Chief Financial Officer, analyze the cash flow statement...'\n- 📊 Output Format: 'Create a pros/cons comparison matrix', 'Write a concise Executive Summary...'",
     coworkAnalyzeBtn: 'Extract Insights & Synthesize',
     coworkAnalyzingBtn: 'Omni Engine is auditing & synthesizing workspace...',
     coworkShareReport: 'Share Report',
@@ -817,6 +841,18 @@ export const translations: Record<Language, Translations> = {
     industryFilterFinance: 'Finance & Forensic Audit',
     industryFilterProcurement: 'Procurement & Tender Bidding',
     industryFilterEducation: 'Education & Pedagogy',
+    industryFilterHealthcare: 'Healthcare & BioTech',
+    industryFilterTechArchitecture: 'Cloud & Cyber Security',
+    industryFilterSupplyChain: 'Supply Chain & Manufacturing',
+    industrySendToCowork: 'Send to Multi-File Workspace',
+    industryExportMd: 'Export Report (.md)',
+    industryExportAllMatrix: 'Export Full Matrix (.md)',
+    industryTierExecutive: 'Executive Tier (C-Level)',
+    industryTierSpecialist: 'Specialist Tier (Principal)',
+    industryTierOperational: 'Operational Tier',
+    industryStandardLabel: 'Standard Compliance:',
+    industryFollowUpChainsLabel: 'Extended Analytical Chains:',
+    industryModelEngineLabel: 'Execution Model:',
     industryTemplateList: 'Industry Master Templates:',
     industryCustomizeTitle: 'Customize Execution Parameters:',
     industryCompiledLabel: 'Compiled Master Prompt:',

@@ -272,6 +272,214 @@ Hãy tưởng tượng bạn đang ở trong một bữa tiệc sinh nhật ồn
     isFeatured: true,
     rating: 4.94,
     votesCount: 930
+  },
+  {
+    id: 'contract-redline-risk-matrix',
+    title: 'Thẩm Định Hợp Đồng & Redline Điều Khoản: Quét Bẫy Pháp Lý & Bồi Thường',
+    tagline: 'Rà soát hợp đồng thương mại, phát hiện điều khoản phạt vi phạm bất đối xứng và xuất bản redline thay thế hoàn chỉnh.',
+    category: 'work',
+    difficulty: 'mastery',
+    secretAdvantage: 'Hầu hết AI chỉ tóm tắt chung chung. Master Prompt này bắt buộc Gemini đối chiếu theo Luật Doanh nghiệp & Thông lệ Quốc tế, trích xuất số điều khoản cụ thể và viết lại điều khoản sửa đổi hoàn chỉnh (Zero Placeholder).',
+    mechanism: 'Adversarial Legal Audit & Precision Clause Redlining Protocol.',
+    promptTemplate: `Bạn là Luật sư Trưởng & Chuyên gia Giám định Hợp đồng Thương mại Quốc tế.
+Hãy thẩm định và rà soát văn bản hợp đồng sau:
+"""
+[CONTRACT_TEXT]
+"""
+
+QUY CHUẨN THẨM ĐỊNH [LEGAL REDLINE AUDIT]:
+1. [MA TRẬN RỦI RO & BẪY PHÁP LÝ (Bảng Markdown)]:
+   - Điều khoản | Mức độ rủi ro (Nghiêm trọng / Trung bình) | Phân tích cạm bẫy bất đối xứng | Thiệt hại tài chính tối đa dự kiến
+2. [ĐIỀU KHOẢN REDLINE SỬA ĐỔI HOÀN CHỈNH]:
+   - Trích dẫn nguyên văn điều khoản gốc bị lỗi.
+   - Viết lại ĐIỀU KHOẢN SỬA ĐỔI HOÀN CHỈNH 100% (bằng ngôn ngữ pháp lý đanh thép, bảo vệ quyền lợi tối đa, không để lại comment tóm tắt).
+3. [CHECKLIST ĐÀM PHÁN (Top 3 Điểm Nhượng Bộ & Không Thỏa Hiệp)]:
+   - Điểm bắt buộc giữ vững (Non-negotiable)
+   - Điểm có thể dùng làm quân bài nhượng bộ chiến lược.`,
+    variables: [
+      {
+        name: 'CONTRACT_TEXT',
+        label: 'Văn bản / Điều khoản hợp đồng cần rà soát',
+        defaultValue: 'Điều 4. Phạt vi phạm: Bên vi phạm chịu phạt 15% tổng giá trị hợp đồng nếu chậm bàn giao quá 5 ngày làm việc. Điều 6. Giới hạn trách nhiệm: Bên cung cấp dịch vụ được miễn trừ toàn bộ trách nhiệm đối với bất kỳ thiệt hại gián tiếp nào, trừ khi có hành vi gian lận cố ý. Điều 9. Quyền sở hữu trí tuệ: Toàn bộ mã nguồn và tài sản sở hữu trí tuệ phát sinh trong dự án thuộc về Bên cung cấp dịch vụ cho đến khi Khách hàng thanh toán đủ 100% giá trị hợp đồng.',
+        placeholder: 'Dán hợp đồng kinh tế, thỏa thuận bảo mật NDA, điều khoản dịch vụ SLA...'
+      }
+    ],
+    sampleOutputDemo: `### 1. MA TRẬN RỦI RO PHÁP LÝ
+| Điều khoản | Mức độ rủi ro | Phân tích cạm bẫy bất đối xứng | Hậu quả dự kiến |
+| :--- | :--- | :--- | :--- |
+| **Điều 4 (Phạt vi phạm 15%)** | 🔴 Nghiêm trọng | Vượt trần 8% theo Luật Thương mại VN; thời hạn 5 ngày quá gấp | Nguy cơ bị áp phạt nặng khi đối tác gây chậm trễ phê duyệt |
+| **Điều 9 (Quyền sở hữu IP)** | 🔴 Nghiêm trọng | Bên cung cấp giữ toàn bộ IP ngay cả khi bên mua đã trả 90% | Rủi ro bị tống tiền bản quyền khi dự án sắp bàn giao |
+
+### 2. ĐIỀU KHOẢN SỬA ĐỔI (REDLINE HOÀN CHỈNH)
+**Điều 4 (Sửa đổi):** "Trường hợp một bên vi phạm nghĩa vụ thời hạn bàn giao do lỗi chủ quan quá mười lăm (15) ngày làm việc kể từ ngày nhận thông báo bằng văn bản, bên vi phạm sẽ chịu mức phạt vi phạm bằng 0.5% giá trị phần nghĩa vụ bị vi phạm cho mỗi tuần chậm trễ, nhưng trong mọi trường hợp tổng mức phạt vi phạm không vượt quá tám phần trăm (8%) giá trị phần hợp đồng bị vi phạm theo quy định của Luật Thương mại."`,
+    howToUse: [
+      'Dùng trước khi ký hợp đồng cung cấp dịch vụ, hợp đồng gia công phần mềm, thỏa thuận hợp tác phân phối.',
+      'Sử dụng bảng Redline để đưa trực tiếp vào vòng đàm phán với đối tác.'
+    ],
+    followUpTricks: [
+      'Gõ tiếp: "Soạn thảo thư điện tử (Email) gửi luật sư của đối tác giải thích lý do tại sao chúng tôi yêu cầu sửa Điều 4 và Điều 9."'
+    ],
+    tags: ['Pháp lý', 'Hợp đồng', 'Rà soát rủi ro', 'Đàm phán', 'Doanh nghiệp'],
+    icon: 'Scale',
+    isFeatured: true,
+    rating: 4.97,
+    votesCount: 1280
+  },
+  {
+    id: 'financial-dcf-unit-economics',
+    title: 'Đối Soát Tài Chính & Mô Hình DCF: Bóc Tách Dòng Tiền & Biên Lợi Nhuận',
+    tagline: 'Phân tích báo cáo tài chính, kiểm toán sai số bảng biểu và xây dựng ma trận độ nhạy định giá DCF.',
+    category: 'work',
+    difficulty: 'mastery',
+    secretAdvantage: 'Tự động tính toán lại các chỉ số tài chính (EBITDA, Net Cash Flow, CAC/LTV, Burn Rate), tìm ra các chi phí ẩn bị giấu dưới dạng chi phí quản lý doanh nghiệp.',
+    mechanism: 'Quantitative Financial Reconciliation & Dynamic Sensitivity Modeling Framework.',
+    promptTemplate: `Bạn là Giám đốc Tài chính (CFO) & Chuyên gia Phân tích Định lượng Cấp cao.
+Hãy phân tích bộ số liệu / báo cáo tài chính sau:
+"""
+[FINANCIAL_DATA]
+"""
+
+YÊU CẦU THEO CHUẨN [EXECUTIVE FINANCIAL AUDIT]:
+1. [BẢNG ĐỐI SOÁT CHỈ SỐ SỨC KHỎE TÀI CHÍNH (Markdown)]:
+   - Doanh thu thuần, Biên lợi nhuận gộp (Gross Margin), EBITDA, Dòng tiền tự do (FCF), Runway (Tháng tiền mặt còn lại).
+2. [LỖ HỔNG DÒNG TIỀN & CHI PHÍ BẤT THƯỜNG]:
+   - Điểm mặt 3 khoản chi phí tăng bất thường hoặc bào mòn biên lợi nhuận ròng.
+   - Đánh giá khả năng đáp ứng nghĩa vụ nợ ngắn hạn (Current Ratio & Quick Ratio).
+3. [MA TRẬN ĐỘ NHẠY KỊCH BẢN (Sensivity Analysis)]:
+   - Kịch bản Cơ sở (Base Case) vs Kịch bản Xấu nhất (Worst Case: Doanh thu giảm 25%, Chi phí tăng 15%).
+4. [3 CHỈ THỊ HÀNH ĐỘNG CỦA CFO]:
+   - 3 biện pháp cụ thể cắt giảm chi phí không thiết yếu và tối ưu vốn lưu động ngay trong quý này.`,
+    variables: [
+      {
+        name: 'FINANCIAL_DATA',
+        label: 'Số liệu tài chính / Bảng P&L / Dòng tiền',
+        defaultValue: 'Q1 2026: Doanh thu 4.2 tỷ, Giá vốn 1.8 tỷ, Chi phí Marketing 1.1 tỷ, Chi phí Quản lý & Lương 950 triệu, Khấu hao 120 triệu, Chi phí lãi vay 80 triệu. Tiền mặt tại quỹ: 1.5 tỷ. Khoản phải thu khách hàng quá hạn >60 ngày: 620 triệu. Nợ ngắn hạn ngân hàng đến hạn trong Q2: 800 triệu.',
+        placeholder: 'Dán bảng P&L, báo cáo dòng tiền hoặc số liệu doanh thu chi phí...'
+      }
+    ],
+    sampleOutputDemo: `### 1. BẢNG ĐỐI SOÁT CHỈ SỐ TÀI CHÍNH
+| Chỉ số | Giá trị Q1 2026 | Tỷ lệ / Doanh thu | Đánh giá rủi ro |
+| :--- | :--- | :--- | :--- |
+| **Doanh thu thuần** | 4,200,000,000 đ | 100% | Ổn định |
+| **Lợi nhuận gộp** | 2,400,000,000 đ | 57.1% | Tốt |
+| **EBITDA** | 350,000,000 đ | 8.3% | ⚠️ Biên mỏng |
+| **Lợi nhuận trước thuế** | 150,000,000 đ | 3.5% | ⚠️ Nguy cơ lỗ nếu biến động |
+
+### 2. LỖ HỔNG DÒNG TIỀN NGUY HIỂM
+1. **Áp lực thanh khoản Q2:** Nợ ngắn hạn 800tr + chi phí vận hành ~700tr/tháng trong khi tiền mặt chỉ có 1.5 tỷ và 620tr phải thu đang bị chiếm dụng vốn.
+2. **Chi phí Marketing chiếm 26.2% doanh thu:** Cần kiểm tra lại CAC/LTV theo từng kênh.`,
+    howToUse: [
+      'Áp dụng khi thẩm định báo cáo quản trị hàng tháng, hồ sơ vay vốn hoặc trước cuộc họp hội đồng quản trị.'
+    ],
+    followUpTricks: [
+      'Gõ tiếp: "Lập bảng kế hoạch thu hồi nợ 620 triệu quá hạn với kịch bản chiết khấu thanh toán sớm 3%."'
+    ],
+    tags: ['Tài chính', 'Dòng tiền', 'Báo cáo CFO', 'Định giá DCF', 'Thẩm định'],
+    icon: 'Terminal',
+    isFeatured: true,
+    rating: 4.96,
+    votesCount: 1040
+  },
+  {
+    id: 'production-code-refactor-zerohallucination',
+    title: 'Tái Cấu Trúc Mã Nguồn Production: Quét Lỗ Hổng Bảo Mật & 100% Không Placeholder',
+    tagline: 'Refactor code, tối ưu độ phức tạp thuật toán O(n), xử lý triệt để race condition và xuất bản code hoàn chỉnh.',
+    category: 'system_hack',
+    difficulty: 'mastery',
+    secretAdvantage: 'Nghiêm cấm tuyệt đối các comment lười biếng như "// ... rest of code". Xuất bản code sạch hoàn chỉnh, type-safe, error-handling đa tầng và chú thích kiến trúc cụ thể.',
+    mechanism: 'Deterministic Static Code Analysis & Production Architecture Protocol.',
+    promptTemplate: `Bạn là Principal Software Architect & Chuyên gia Bảo mật Ứng dụng (AppSec).
+Hãy kiểm toán và tái cấu trúc đoạn mã nguồn sau:
+"""
+[SOURCE_CODE]
+"""
+
+QUY CHUẨN [PRODUCTION-READY ZERO PLACEHOLDER]:
+1. [BÁO CÁO LỖ HỔNG BẢO MẬT & HIỆU NĂNG]:
+   - Chỉ ra cụ thể các nguy cơ: SQL Injection, Memory Leak, N+1 Query, Race Condition hoặc lỗi xử lý ngoại lệ.
+2. [BẢN MÃ NGUỒN TÁI CẤU TRÚC HOÀN CHỈNH 100%]:
+   - Viết toàn bộ code hoàn chỉnh, sẵn sàng copy chạy ngay trên Production.
+   - NGHIÊM CẤM dùng các dòng chú thích tóm tắt kiểu "// ... rest of code" hoặc "// tự điền".
+   - Bổ sung Type Safety, Input Validation, Structured Logging và Graceful Error Handling.
+3. [BENCHMARK & TỐI ƯU HÓA ĐỘ PHỨC TẠP]:
+   - So sánh Time Complexity & Space Complexity trước và sau refactor.`,
+    variables: [
+      {
+        name: 'SOURCE_CODE',
+        label: 'Đoạn mã nguồn cần tối ưu / kiểm toán',
+        defaultValue: `async function getUserData(userId) {
+  const user = await db.query('SELECT * FROM users WHERE id = ' + userId);
+  const orders = await db.query('SELECT * FROM orders WHERE user_id = ' + userId);
+  let total = 0;
+  for (let i = 0; i < orders.length; i++) {
+    total += orders[i].amount;
+  }
+  return { user: user[0], orderCount: orders.length, totalSpent: total };
+}`,
+        placeholder: 'Dán đoạn code TypeScript, Python, Go, SQL, React...'
+      }
+    ],
+    sampleOutputDemo: `### 1. BÁO CÁO LỖ HỔNG & RỦI RO
+- 🔴 **SQL Injection nghiêm trọng:** Nối chuỗi trực tiếp \`userId\` vào câu lệnh SQL.
+- 🟡 **Lỗi thiếu Transaction / Connection Pool:** 2 query độc lập gây nghẽn I/O khi chịu tải lớn.
+- 🟡 **Thiếu Input Validation & Error Handling:** Nếu \`userId\` không tồn tại, \`user[0]\` sẽ gây crash (\`TypeError: Cannot read properties of undefined\`).
+
+### 2. CODE TÁI CẤU TRÚC HOÀN CHỈNH (TYPESCRIPT PRODUCTION-GRADE)
+\`\`\`typescript
+interface UserProfileSummary {
+  userId: string;
+  fullName: string;
+  email: string;
+  orderCount: number;
+  totalSpent: number;
+}
+
+export async function getUserData(userId: string): Promise<UserProfileSummary | null> {
+  if (!userId || typeof userId !== 'string' || !/^[a-zA-Z0-9_-]+$/.test(userId)) {
+    throw new Error('Invalid userId format provided');
+  }
+
+  const query = \`
+    SELECT 
+      u.id, u.full_name, u.email,
+      COUNT(o.id)::int AS order_count,
+      COALESCE(SUM(o.amount), 0)::numeric AS total_spent
+    FROM users u
+    LEFT JOIN orders o ON o.user_id = u.id
+    WHERE u.id = $1
+    GROUP BY u.id, u.full_name, u.email;
+  \`;
+
+  try {
+    const result = await db.query(query, [userId]);
+    if (!result.rows || result.rows.length === 0) {
+      return null;
+    }
+    const row = result.rows[0];
+    return {
+      userId: row.id,
+      fullName: row.full_name,
+      email: row.email,
+      orderCount: row.order_count,
+      totalSpent: parseFloat(row.total_spent)
+    };
+  } catch (error) {
+    logger.error('Failed to fetch user aggregate data', { userId, error });
+    throw new DatabaseOperationError('Query execution failed for user analytics', { cause: error });
+  }
+}
+\`\`\``,
+    howToUse: [
+      'Dùng khi review code, chuẩn bị deploy production hoặc nâng cấp module phần mềm quan trọng.'
+    ],
+    followUpTricks: [
+      'Gõ tiếp: "Viết bộ Unit Test đầy đủ cho hàm trên sử dụng Vitest/Jest bao phủ 100% edge case."'
+    ],
+    tags: ['Lập trình', 'Refactor Code', 'Bảo mật', 'Zero-Placeholder', 'Kiến trúc phần mềm'],
+    icon: 'Terminal',
+    isFeatured: true,
+    rating: 4.99,
+    votesCount: 1560
   }
 ];
 
@@ -543,6 +751,213 @@ Imagine you are at a crowded birthday party with 50 people talking simultaneousl
     isFeatured: true,
     rating: 4.94,
     votesCount: 930
+  },
+  {
+    id: 'contract-redline-risk-matrix',
+    title: 'Commercial Contract Audit & Precision Redline Matrix',
+    tagline: 'Detect asymmetrical indemnity traps, liquidated damages penalties, and output 100% complete replacement clauses.',
+    category: 'work',
+    difficulty: 'mastery',
+    secretAdvantage: 'Most AIs provide vague disclaimers. This Master Prompt forces Gemini to benchmark against International Commercial Law & FIDIC/SLA standards, extracting exact clause numbers and generating zero-placeholder redlines.',
+    mechanism: 'Adversarial Legal Audit & Precision Clause Redlining Protocol.',
+    promptTemplate: `You are a Principal General Counsel & Lead Commercial Contract Auditor.
+Examine and audit the following contract clauses:
+"""
+[CONTRACT_TEXT]
+"""
+
+MANDATORY AUDIT SPECIFICATION [LEGAL REDLINE AUDIT]:
+1. [RISK & INDEMNITY TRAP MATRIX (Markdown Table)]:
+   - Clause Reference | Risk Severity (Critical / Moderate) | Asymmetric Liability Analysis | Maximum Financial Exposure
+2. [100% ZERO-PLACEHOLDER REVISED CLAUSES]:
+   - Quote the flawed original clause verbatim.
+   - Author a 100% COMPLETE REVISED REDLINE CLAUSE in airtight legal syntax, maximizing commercial protection.
+3. [NEGOTIATION LEVERAGE CHECKLIST]:
+   - Top 2 Non-Negotiables (Walk-away terms).
+   - Strategic concession chips to trade during negotiations.`,
+    variables: [
+      {
+        name: 'CONTRACT_TEXT',
+        label: 'Contract Text / Clauses to Audit',
+        defaultValue: 'Section 4. Liquidated Damages: Defaulting party shall pay a liquidated damages penalty of 15% of total contract value if delivery is delayed beyond 5 business days. Section 6. Limitation of Liability: Vendor is fully indemnified from all consequential damages except in cases of intentional fraud. Section 9. Intellectual Property: All foreground IP remains exclusive property of Vendor until Customer completes 100% of payment schedule.',
+        placeholder: 'Paste commercial agreement, master service agreement (MSA), NDA, SLA...'
+      }
+    ],
+    sampleOutputDemo: `### 1. LEGAL RISK & EXPOSURE MATRIX
+| Clause | Severity | Asymmetric Vulnerability Analysis | Anticipated Exposure |
+| :--- | :--- | :--- | :--- |
+| **Section 4 (15% Liquidated Damages)** | 🔴 Critical | Punitive threshold exceeds statutory 8% caps; 5-day grace period creates unviable operational cliff | Immediate catastrophic deduction upon partner approval delay |
+| **Section 9 (Foreground IP Retention)** | 🔴 Critical | Vendor retains IP even after 90% progressive milestone payments | Hostage IP risk near contract delivery stage |
+
+### 2. FULL PRODUCTION REDLINE (REVISED CLAUSE)
+**Section 4 (Revised):** "In the event a Party fails to fulfill delivery milestones solely due to its willful default for a period exceeding fifteen (15) business days following written notice, the defaulting Party shall pay a liquidated damage equivalent to 0.5% of the delayed milestone portion per week of delay, provided always that total liquidated damages shall not exceed eight percent (8%) of the delayed portion in strict compliance with applicable statutory commercial ceilings."`,
+    howToUse: [
+      'Deploy before signing SaaS MSAs, enterprise vendor procurement deals, or strategic distribution partnerships.'
+    ],
+    followUpTricks: [
+      'Type: "Draft an executive email to opposing counsel articulating why Section 4 and Section 9 are commercially unviable."'
+    ],
+    tags: ['Legal Audit', 'Contract Redlining', 'Indemnity', 'Negotiation', 'Enterprise'],
+    icon: 'Scale',
+    isFeatured: true,
+    rating: 4.97,
+    votesCount: 1280
+  },
+  {
+    id: 'financial-dcf-unit-economics',
+    title: 'Financial Model Audit, Cash Runway & Dynamic DCF Sensitivity',
+    tagline: 'Audit income statements, calculate true cash burn, and model worst-case scenario sensitivity matrices.',
+    category: 'work',
+    difficulty: 'mastery',
+    secretAdvantage: 'Compels recalculation of core metrics (EBITDA, Free Cash Flow, CAC/LTV, Net Working Capital), exposing hidden SGA margin leaks.',
+    mechanism: 'Quantitative Financial Reconciliation & Dynamic Sensitivity Modeling Framework.',
+    promptTemplate: `You are a Chief Financial Officer (CFO) and Principal Quantitative Valuation Analyst.
+Audit the following financial dataset / P&L statement:
+"""
+[FINANCIAL_DATA]
+"""
+
+MANDATORY SPECIFICATION [EXECUTIVE FINANCIAL AUDIT]:
+1. [FINANCIAL HEALTH RECONCILIATION TABLE (Markdown)]:
+   - Net Revenue, Gross Margin (%), Adjusted EBITDA, Free Cash Flow (FCF), Cash Runway (Months remaining).
+2. [CASH LEAKS & WORKING CAPITAL FRICTION]:
+   - Identify 3 line items causing margin compression or anomalous expenditure spikes.
+   - Evaluate short-term debt serviceability (Current Ratio & Quick Ratio).
+3. [SCENARIO SENSITIVITY MATRIX]:
+   - Base Case vs Worst Case Stress Test (Revenue down 25%, Opex up 15%).
+4. [3 NON-NEGOTIABLE CFO DIRECTIVES]:
+   - 3 actionable working capital optimization and cost-rationalization mandates for this quarter.`,
+    variables: [
+      {
+        name: 'FINANCIAL_DATA',
+        label: 'Financial Metrics / P&L / Cash Flow Statement',
+        defaultValue: 'Q1 2026: Revenue $180,000, COGS $75,000, Paid Acquisition $48,000, Payroll & G&A $42,000, Depreciation $5,000, Interest Expense $3,500. Cash in bank: $65,000. Overdue accounts receivable (>60 days): $28,000. Short-term bank note maturing in Q2: $35,000.',
+        placeholder: 'Paste P&L numbers, cash flow statements, unit economics...'
+      }
+    ],
+    sampleOutputDemo: `### 1. FINANCIAL RECONCILIATION BENCHMARK
+| Metric | Q1 2026 Actual | % of Revenue | Risk Assessment |
+| :--- | :--- | :--- | :--- |
+| **Net Revenue** | $180,000 | 100.0% | Steady |
+| **Gross Profit** | $105,000 | 58.3% | Healthy |
+| **Adjusted EBITDA** | $15,000 | 8.3% | ⚠️ Razor-thin cushion |
+| **Net Pre-tax Income** | $6,500 | 3.6% | 🔴 Extreme volatility vulnerability |
+
+### 2. CRITICAL CASH-FLOW LEAKS
+1. **Q2 Liquidity Cliff:** Short-term debt maturing ($35,000) against $65,000 liquid cash leaves less than 1.2 months of net operating runway without A/R recovery.
+2. **CAC Inefficiency:** Acquisition spend is 26.6% of top-line revenue—requires immediate channel-level cohort attribution audit.`,
+    howToUse: [
+      'Deploy when auditing monthly management accounts, evaluating credit facilities, or preparing for board finance reviews.'
+    ],
+    followUpTricks: [
+      'Type: "Synthesize an accounts receivable collection playbook with a 3% 10-day early settlement discount incentive."'
+    ],
+    tags: ['Finance', 'Cash Flow', 'DCF Valuation', 'CFO Audit', 'Unit Economics'],
+    icon: 'Terminal',
+    isFeatured: true,
+    rating: 4.96,
+    votesCount: 1040
+  },
+  {
+    id: 'production-code-refactor-zerohallucination',
+    title: 'Production Code Refactoring: Security Hardening & Zero Placeholders',
+    tagline: 'Refactor complex code, eliminate race conditions, optimize algorithmic complexity O(n), and output complete code.',
+    category: 'system_hack',
+    difficulty: 'mastery',
+    secretAdvantage: 'Strictly forbids lazy "// ... rest of code" comments. Outputs complete, type-safe, error-resilient, production-ready code with architectural rationale.',
+    mechanism: 'Deterministic Static Code Analysis & Production Architecture Protocol.',
+    promptTemplate: `You are a Principal Software Architect and Application Security (AppSec) Fellow.
+Audit and refactor the following code snippet:
+"""
+[SOURCE_CODE]
+"""
+
+MANDATORY PRODUCTION PROTOCOL:
+1. [SECURITY VULNERABILITIES & BOTTLENECKS]:
+   - Identify specific hazards: SQL Injection, Memory Leaks, N+1 Queries, Unhandled Async Rejections, Race Conditions.
+2. [100% COMPLETE ZERO-PLACEHOLDER REFACTORED CODE]:
+   - Provide complete, exhaustive, production-grade code.
+   - FORBIDDEN: Do NOT use placeholder comments like "// ... existing code".
+   - Include Type Safety, Input Validation, Structured Logging, and Graceful Error Handling.
+3. [COMPLEXITY & BENCHMARK COMPARISON]:
+   - Compare Time & Space Complexity before and after refactoring.`,
+    variables: [
+      {
+        name: 'SOURCE_CODE',
+        label: 'Source Code to Refactor / Audit',
+        defaultValue: `async function getUserData(userId) {
+  const user = await db.query('SELECT * FROM users WHERE id = ' + userId);
+  const orders = await db.query('SELECT * FROM orders WHERE user_id = ' + userId);
+  let total = 0;
+  for (let i = 0; i < orders.length; i++) {
+    total += orders[i].amount;
+  }
+  return { user: user[0], orderCount: orders.length, totalSpent: total };
+}`,
+        placeholder: 'Paste TypeScript, Python, Go, SQL, Rust, React code...'
+      }
+    ],
+    sampleOutputDemo: `### 1. SECURITY & ARCHITECTURAL DEFECTS
+- 🔴 **Severe SQL Injection:** Direct string concatenation of \`userId\` into SQL statement.
+- 🟡 **Connection Pool Overhead:** 2 independent serial database queries create unneeded network roundtrips.
+- 🟡 **Missing Input Validation & Null Safety:** Unhandled empty result leads to \`TypeError: Cannot read properties of undefined\`.
+
+### 2. PRODUCTION-GRADE REFACTORED TYPESCRIPT
+\`\`\`typescript
+interface UserProfileSummary {
+  userId: string;
+  fullName: string;
+  email: string;
+  orderCount: number;
+  totalSpent: number;
+}
+
+export async function getUserData(userId: string): Promise<UserProfileSummary | null> {
+  if (!userId || typeof userId !== 'string' || !/^[a-zA-Z0-9_-]+$/.test(userId)) {
+    throw new Error('Invalid userId format provided');
+  }
+
+  const query = \`
+    SELECT 
+      u.id, u.full_name, u.email,
+      COUNT(o.id)::int AS order_count,
+      COALESCE(SUM(o.amount), 0)::numeric AS total_spent
+    FROM users u
+    LEFT JOIN orders o ON o.user_id = u.id
+    WHERE u.id = $1
+    GROUP BY u.id, u.full_name, u.email;
+  \`;
+
+  try {
+    const result = await db.query(query, [userId]);
+    if (!result.rows || result.rows.length === 0) {
+      return null;
+    }
+    const row = result.rows[0];
+    return {
+      userId: row.id,
+      fullName: row.full_name,
+      email: row.email,
+      orderCount: row.order_count,
+      totalSpent: parseFloat(row.total_spent)
+    };
+  } catch (error) {
+    logger.error('Failed to fetch user aggregate analytics', { userId, error });
+    throw new DatabaseOperationError('Query execution failed for user analytics', { cause: error });
+  }
+}
+\`\`\``,
+    howToUse: [
+      'Deploy during code reviews, pre-deployment audits, or architectural refactoring sprints.'
+    ],
+    followUpTricks: [
+      'Type: "Generate exhaustive Unit Tests using Vitest covering all boundary failure scenarios."'
+    ],
+    tags: ['Programming', 'Code Refactoring', 'AppSec', 'Zero-Placeholder', 'Software Architecture'],
+    icon: 'Terminal',
+    isFeatured: true,
+    rating: 4.99,
+    votesCount: 1560
   }
 ];
 

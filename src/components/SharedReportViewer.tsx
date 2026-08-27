@@ -8,12 +8,10 @@ import {
   Sparkles, 
   Copy, 
   Check, 
-  ShieldCheck 
+  ShieldCheck,
+  Download
 } from 'lucide-react';
 import { MarkdownRenderer } from './MarkdownRenderer';
-
-import { ExportDropdown } from './ExportDropdown';
-import { VisualMiniCharts } from './VisualMiniCharts';
 import { SharedReport } from '../types';
 
 interface SharedReportViewerProps {
@@ -137,11 +135,23 @@ export const SharedReportViewer: React.FC<SharedReportViewerProps> = ({
               )}
             </button>
 
-            <ExportDropdown
-              content={report.content}
-              title={report.title}
-              filenamePrefix="gem-cowork-shared-report"
-            />
+            <button
+              onClick={() => {
+                const blob = new Blob([report.content], { type: 'text/markdown;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `gem-cowork-shared-report.md`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+              }}
+              className="px-3 py-1.5 rounded-xl bg-[#FAF8F5] hover:bg-[#F3EFEA] border border-[#EAE6DF] text-xs text-[#2D2B28] font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+            >
+              <Download className="w-3.5 h-3.5 text-[#6B665F]" />
+              <span className="hidden sm:inline">Tải về (.md)</span>
+            </button>
           </div>
         </div>
       </header>
@@ -177,11 +187,6 @@ export const SharedReportViewer: React.FC<SharedReportViewerProps> = ({
               Bản báo cáo chính thức được tổng hợp và thẩm định tự động bởi AI Gemini 3.7 Pro.
             </span>
           </div>
-        </div>
-
-        {/* Visual Mini Charts Component */}
-        <div className="bg-[#FFFFFF] border border-[#EAE6DF] rounded-3xl p-6 sm:p-8 shadow-2xs">
-          <VisualMiniCharts reportContent={report.content} customData={report.chartData} />
         </div>
 
         {/* Markdown Detailed Report Content */}

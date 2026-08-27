@@ -1,0 +1,73 @@
+--- src/components/UnifiedEnterpriseWorkspace.tsx
++++ src/components/UnifiedEnterpriseWorkspace.tsx
+@@ -1045,10 +1045,19 @@
+               ) : (
+                 <div className="flex flex-col items-center justify-center h-full min-h-[400px] text-center text-[#8C8780] animate-fade-in-up">
+-                  <div className="w-24 h-24 mb-6 rounded-3xl bg      {/* Document Comparison & Delta Matrix Modal */}
+-      <DocumentComparisonModal
+-        isOpen={isCompareModalOpen}
+-        onClose={() => setIsCompareModalOpen(false)}
+-        attachedFiles={attachments}
+-      />
+-    </div>
+-  );
+-};se={() => setIsShareModalOpen(false)}
+-          reportContent={analysisResult}
+-          reportTitle={lang === 'en' ? "Enterprise Deep Audit Report" : "Báo Cáo Thẩm Định Chuyên Sâu Doanh Nghiệp"}
+-          analysisMode={activeSkill.name}
+-          filesCount={attachments.length}
+-          folderName={attachments[0]?.folderName || 'workspace-project'}
+-        />
+-      )}
+-
+-      {/* Document Comparison & Delta Matrix Modal */}
+-      <DocumentComparisonModal
+-        isOpen={isCompareModalOpen}
+-        onClose={() => setIsCompareModalOpen(false)}
+-        attachedFiles={attachments}
+-      />
+-
+-      {/* Executive PDF & Print-Ready Modal */}
+-      {analysisResult && (
+-        <ExecutivePdfReportModal
+-          isOpen={isExecutivePdfModalOpen}
+-          onClose={() => setIsExecutivePdfModalOpen(false)}
+-          reportContent={analysisResult}
+-          skillName={activeSkill.name}
+-          depthMode={depthMode === 'ultra_deep' ? 'Thẩm Định Đa Tầng 5 Cấp' : depthMode}
+-          filesCount={attachments.length}
+-          lang={lang === 'en' ? 'en' : 'vi'}
+-        />
+-      )}
+-    </div>
+-  );
+-};
++                  <div className="w-24 h-24 mb-6 rounded-3xl bg-[#FAF8F5] border-2 border-dashed border-[#DCD6CC] flex items-center justify-center text-[#A39E96] shadow-2xs">
++                    <FolderTree className="w-10 h-10" />
++                  </div>
++                  <div className="space-y-2 max-w-md">
++                    <h4 className="font-serif font-bold text-xl text-[#1F1E1D]">
++                      {lang === 'en' ? 'Workspace Ready for Audit' : 'Không Gian Thẩm Định Đã Sẵn Sàng'}
++                    </h4>
++                    <p className="text-sm text-[#7A7670] leading-relaxed">
++                      {lang === 'en' 
++                        ? 'Upload your files/folders or click a Sample Kit on the left, input your analysis requirements, and start the audit process.' 
++                        : 'Kéo thả tài liệu của bạn vào khu vực bên trái, hoặc nhấn tải dữ liệu mẫu, sau đó điền yêu cầu phân tích và khởi động hệ thống AI.'}
++                    </p>
++                  </div>
++                </div>
++              )}
++            </div>
++          </div>
++        </div>
++      </div>
++
++      {/* Document Comparison & Delta Matrix Modal */}
++      <DocumentComparisonModal
++        isOpen={isCompareModalOpen}
++        onClose={() => setIsCompareModalOpen(false)}
++        attachedFiles={attachments}
++      />
++    </div>
++  );
++};

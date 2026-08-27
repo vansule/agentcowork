@@ -1,4 +1,4 @@
-import { IndustryPromptTemplate } from '../types';
+import { IndustryPromptTemplate, IndustrySector } from '../types';
 import { Language } from '../context/LanguageContext';
 
 const INDUSTRY_PROMPT_TEMPLATES_VI: IndustryPromptTemplate[] = [
@@ -6,6 +6,8 @@ const INDUSTRY_PROMPT_TEMPLATES_VI: IndustryPromptTemplate[] = [
   {
     id: 'mkt-growth-strategy',
     industry: 'marketing',
+    tier: 'executive',
+    standardCompliance: 'Full-Funnel CRO & Zero-Ad-Waste',
     title: 'Chiến Lược Tăng Trưởng & Phễu Chuyển Đổi Đa Kênh',
     badge: 'Marketing Matrix',
     role: 'Giám Đốc Tăng Trưởng & CMO (Chief Marketing Officer) Chuyên Gia Brand & Performance Marketing',
@@ -29,11 +31,23 @@ Yêu cầu đầu ra theo ma trận 5 phần:
       { key: 'usp_advantage', label: 'Lợi Thế Cạnh Tranh (USP)', placeholder: 'Ví dụ: Tự động đồng bộ tồn kho thời gian thực với AI dự đoán xu hướng', defaultValue: 'Tự động đồng bộ kho đa sàn trong 1 giây, tích hợp AI viết content livestream' }
     ],
     expectedOutputFormat: 'Bảng ma trận chiến lược Markdown, phân bổ tỷ lệ ngân sách chi tiết và 3 mẫu kịch bản quảng cáo hoàn chỉnh.',
-    tags: ['Marketing', 'Performance', 'Full-Funnel', 'Ad Copy', 'CRO']
+    tags: ['Marketing', 'Performance', 'Full-Funnel', 'Ad Copy', 'CRO'],
+    followUpChains: [
+      'Lập kịch bản A/B Test chi tiết cho tiêu đề quảng cáo và Landing Page',
+      'Thiết kế quy trình Email Automation 7 bước nuôi dưỡng khách hàng dùng thử',
+      'Xây dựng bảng tính mô phỏng điểm hòa vốn (Break-even CAC vs LTV)'
+    ],
+    keyRiskAuditChecklist: [
+      'Rủi ro bão hòa tệp đối tượng (Audience Fatigue)',
+      'Tỷ lệ rớt phễu tại bước thanh toán (Checkout Drop-off)',
+      'Tác động của chính sách bảo mật quảng cáo (iOS Tracking)'
+    ]
   },
   {
     id: 'mkt-viral-content',
     industry: 'marketing',
+    tier: 'specialist',
+    standardCompliance: 'High-Retention Algorithmic Framework',
     title: 'Kịch Bản Video Ngắn Triệu View & Ma Trận Content 30 Ngày',
     badge: 'Viral Engine',
     role: 'Chuyên Gia Sáng Tạo Nội Dung Viral TikTok & Reels / Shorts Top Tier',
@@ -53,13 +67,20 @@ Yêu cầu đầu ra theo ma trận 5 phần:
       { key: 'conversion_goal', label: 'Mục Tiêu Chuyển Đổi', placeholder: 'Ví dụ: Thu hút 500 comment tư vấn mua combo áo sơ mi', defaultValue: 'Kéo traffic vào gian hàng Shopee Mall và nhận mã giảm giá' }
     ],
     expectedOutputFormat: 'Bảng lịch 30 ngày và 3 kịch bản phân cảnh chi tiết (Visual / Audio / CTA).',
-    tags: ['TikTok', 'Reels', 'Shorts', 'Viral Content', 'Hook 3s']
+    tags: ['TikTok', 'Reels', 'Shorts', 'Viral Content', 'Hook 3s'],
+    followUpChains: [
+      'Chuyển kịch bản video thành bản kế hoạch sản xuất quay dựng thực tế trong 1 ngày',
+      'Đề xuất 10 hashtag chiến lược kết hợp âm thanh thịnh hành (Trending Sound)',
+      'Tạo kịch bản Live Stream bán hàng 2 tiếng theo khung nhịp cao trào'
+    ]
   },
 
   // 2. Real Estate (Bất Động Sản)
   {
     id: 'real-estate-project-pitch',
     industry: 'real_estate',
+    tier: 'executive',
+    standardCompliance: 'RICS / Valuation Investment Standard',
     title: 'Thuyết Minh Dự Án & Hồ Sơ Phân Tích Tiềm Năng Đầu Tư BĐS',
     badge: 'BĐS Chuyên Nghiệp',
     role: 'Chuyên Gia Tư Vấn Đầu Tư Bất Động Sản Cao Cấp & Định Giá Tài Sản',
@@ -82,13 +103,20 @@ Cấu trúc phân tích chuyên sâu:
       { key: 'legal_and_progress', label: 'Pháp Lý & Tiến Độ', placeholder: 'Ví dụ: Đã có giấy phép 1/500, bàn giao quý 4/2026', defaultValue: 'Đã hoàn thiện pháp lý 1/500 và giấy phép xây dựng, dự kiến cất nóc Q2/2027, sổ hồng sở hữu lâu dài' }
     ],
     expectedOutputFormat: 'Bảng đối chiếu kịch bản sinh lời ROI, phân tích hạ tầng vĩ mô và kịch bản đối thoại xử lý từ chối của khách hàng.',
-    tags: ['Bất Động Sản', 'Đầu Tư BĐS', 'Phân Tích ROI', 'Sales Pitch', 'Pháp Lý']
+    tags: ['Bất Động Sản', 'Đầu Tư BĐS', 'Phân Tích ROI', 'Sales Pitch', 'Pháp Lý'],
+    followUpChains: [
+      'Lập bảng tính lịch trả nợ vay ngân hàng với gói ưu đãi lãi suất 0% trong 24 tháng',
+      'Soạn thảo văn bản thư chào mua độc quyền gửi khách hàng VIP',
+      'Đánh giá rủi ro quy hoạch và lộ giới mở rộng giao thông khu vực xung quanh'
+    ]
   },
 
   // 3. Legal & Corporate Compliance (Luật & Pháp Lý Doanh Nghiệp)
   {
     id: 'legal-contract-audit',
     industry: 'legal',
+    tier: 'executive',
+    standardCompliance: 'VIAC & International Commercial Law Compliant',
     title: 'Rà Soát Rủi Ro Hợp Đồng & Thẩm Định Pháp Lý (Contract Audit)',
     badge: 'Legal Shield',
     role: 'Luật Sư Cao Cấp Chuyên Ngành Hợp Đồng Thương Mại & M&A Doanh Nghiệp',
@@ -111,13 +139,20 @@ Yêu cầu báo cáo thẩm tra pháp lý:
       { key: 'governing_law', label: 'Luật Điều Chỉnh', placeholder: 'Ví dụ: Pháp luật Việt Nam (Luật Thương mại & Luật SHTT)', defaultValue: 'Pháp luật Nước Cộng Hòa Xã Hội Chủ Nghĩa Việt Nam (Luật Sở Hữu Trí Tuệ & Luật Thương Mại)' }
     ],
     expectedOutputFormat: 'Bảng đối chiếu 3 cột: [Điều khoản hiện tại] - [Rủi ro tiềm ẩn] - [Điều khoản soạn lại đề xuất (Redline)].',
-    tags: ['Pháp Lý', 'Hợp Đồng', 'Thẩm Định Rủi Ro', 'Sở Hữu Trí Tuệ', 'Thương Mại']
+    tags: ['Pháp Lý', 'Hợp Đồng', 'Thẩm Định Rủi Ro', 'Sở Hữu Trí Tuệ', 'Thương Mại'],
+    followUpChains: [
+      'Soạn thảo văn bản phụ lục thỏa thuận bảo mật dữ liệu khách hàng (DPA & NDA)',
+      'Lập biên bản đàm phán thương lượng điều khoản bồi thường thiệt hại',
+      'Đánh giá rủi ro phá sản hoặc mất khả năng thanh toán của đối tác liên doanh'
+    ]
   },
 
   // 4. Finance & Corporate Forensics (Tài Chính & Thẩm Định Doanh Nghiệp)
   {
     id: 'fin-statement-forensics',
     industry: 'finance',
+    tier: 'executive',
+    standardCompliance: 'IFRS / VAS & CFA Forensic Standard',
     title: 'Thẩm Định Báo Cáo Tài Chính & Bóc Tách Rủi Ro Dòng Tiền (Forensic Analysis)',
     badge: 'Tài Chính Chuyên Sâu',
     role: 'Giám Đốc Tài Chính (CFO) & Chuyên Gia Thẩm Định Tài Chính Doanh Nghiệp (CFA)',
@@ -144,13 +179,20 @@ Yêu cầu báo cáo phân tích tài chính chuyên nghiệp:
       { key: 'analysis_objective', label: 'Mục Tiêu Báo Cáo', placeholder: 'Ví dụ: Đánh giá khả năng cấp tín dụng hạn mức 50 tỷ', defaultValue: 'Thẩm định cấp hạn mức tín dụng tài trợ vốn lưu động và xếp hạng tín nhiệm nội bộ' }
     ],
     expectedOutputFormat: 'Bảng ma trận chỉ số tài chính, phân tích DuPont 3 tầng, danh mục 5 cảnh báo đỏ và khuyến nghị xếp hạng tín dụng.',
-    tags: ['Tài Chính', 'BCTC', 'Dòng Tiền', 'DuPont', 'Định Giá', 'Thẩm Định']
+    tags: ['Tài Chính', 'BCTC', 'Dòng Tiền', 'DuPont', 'Định Giá', 'Thẩm Định'],
+    followUpChains: [
+      'Xây dựng mô hình dự phóng bảng cân đối kế toán và dòng tiền 12 tháng tiếp theo',
+      'Định giá doanh nghiệp theo phương pháp chiết khấu dòng tiền DCF và P/E ngành',
+      'Lập kế hoạch tái cấu trúc các khoản nợ vay ngân hàng ngắn hạn'
+    ]
   },
 
   // 5. Procurement & Tender Bidding (Đấu Thầu & Quản Lý Dự Án)
   {
     id: 'procurement-tender-audit',
     industry: 'procurement',
+    tier: 'specialist',
+    standardCompliance: 'FIDIC & Government Tender Regulations',
     title: 'Bóc Tách Hồ Sơ Mời Thầu (HSMT) & Lập Ma Trận Đối Chiếu Năng Lực',
     badge: 'Đấu Thầu Chuẩn',
     role: 'Trưởng Ban Đấu Thầu & Chuyên Gia Mua Sắm Chiến Lược Doanh Nghiệp',
@@ -176,13 +218,20 @@ Yêu cầu tài liệu phân tích đấu thầu:
       { key: 'contractor_capacity', label: 'Năng Lực Nhà Thầu', placeholder: 'Ví dụ: Doanh thu 150 tỷ, có 3 hợp đồng tương tự', defaultValue: 'Doanh thu trung bình 135 tỷ, có 2 hợp đồng tương tự giá trị 35 tỷ và 50 tỷ, đội ngũ 25 kỹ sư đạt chứng chỉ quốc tế' }
     ],
     expectedOutputFormat: 'Bảng ma trận Go/No-go, checklist 10 tiêu chí chấm điểm kỹ thuật và văn bản dự thảo câu hỏi làm rõ HSMT.',
-    tags: ['Đấu Thầu', 'HSMT', 'HSDT', 'Mua Sắm', 'Dự Án', 'Ma Trận Năng Lực']
+    tags: ['Đấu Thầu', 'HSMT', 'HSDT', 'Mua Sắm', 'Dự Án', 'Ma Trận Năng Lực'],
+    followUpChains: [
+      'Dự thảo công văn làm rõ 3 điểm mập mờ trong hồ sơ mời thầu gửi bên mời thầu',
+      'Thiết kế biểu mẫu phân tích đơn giá định mức nhân công và vật tư cạnh tranh',
+      'Lập bảng tiến độ thi công tổng thể Gantt Chart 90 ngày với đường găng Critical Path'
+    ]
   },
 
   // 6. Education & Academic Pedagogy (Giáo Dục & Đào Tạo)
   {
     id: 'edu-curriculum-design',
     industry: 'education',
+    tier: 'specialist',
+    standardCompliance: 'Bloom Cognitive Taxonomy & AACSB / ABET',
     title: 'Thiết Kế Giáo Án Bloom & Khung Năng Lực Đào Tạo Chuẩn Quốc Tế',
     badge: 'Edu Architect',
     role: 'Chuyên Gia Thiết Kế Chương Trình Học (Instructional Designer) & Sư Phạm Hiện Đại',
@@ -205,7 +254,154 @@ Yêu cầu tài liệu sư phạm hoàn chỉnh:
       { key: 'teaching_methodology', label: 'Phương Pháp Giảng Dạy', placeholder: 'Ví dụ: Học qua dự án PBL, thảo luận nhóm tương tác', defaultValue: 'Project-Based Learning (PBL) kết hợp Micro-learning và thực hành Case Study thực tế' }
     ],
     expectedOutputFormat: 'Khung Syllabus chi tiết từng buổi học, Rubric đánh giá năng lực 4 cấp độ và kịch bản sư phạm vấn đáp Socratic.',
-    tags: ['Giáo Dục', 'Thiết Kế Giáo Án', 'Bloom Taxonomy', 'Rubric Đánh Giá', 'PBL']
+    tags: ['Giáo Dục', 'Thiết Kế Giáo Án', 'Bloom Taxonomy', 'Rubric Đánh Giá', 'PBL'],
+    followUpChains: [
+      'Thiết kế ngân hàng 30 câu hỏi trắc nghiệm kiểm tra định kỳ phân loại 3 mức độ',
+      'Soạn kịch bản slide thuyết trình và hướng dẫn chi tiết cho trợ giảng (TA Guide)',
+      'Lập bảng tiêu chí khảo sát mức độ hài lòng của học viên sau khóa học'
+    ]
+  },
+
+  // 7. Healthcare & Biotech (Y Tế & Dược Phẩm Sinh Học)
+  {
+    id: 'healthcare-clinical-audit',
+    industry: 'healthcare',
+    tier: 'executive',
+    standardCompliance: 'GCP / ICH & FDA / EMA Regulatory Protocol',
+    title: 'Thẩm Tra Đề Cương Thử Nghiệm Lâm Sàng & Đánh Giá Dược Kinh Tế (HEOR)',
+    badge: 'Clinical Protocol',
+    role: 'Giám Đốc Y Khoa (Chief Medical Officer) & Chuyên Gia Đánh Giá Dược Kinh Tế (HEOR)',
+    contextDesc: 'Thẩm tra đề cương nghiên cứu lâm sàng, đối chiếu tiêu chuẩn chọn mẫu/loại trừ, bóc tách chỉ số hiệu quả ICER/QALY và tuân thủ đạo đức y sinh học (IRB/GCP).',
+    promptText: `Hãy thực hiện Thẩm Tra Chuyên Sâu Đề Cương Lâm Sàng & Phân Tích Dược Kinh Tế cho:
+- **Tên Hoạt Chất / Phương Pháp Điều Trị**: {drug_therapeutic_name}
+- **Chỉ Định & Quần Thể Bệnh Nhân**: {target_indication_population}
+- **Phác Đồ So Sánh (Standard of Care - SOC)**: {comparator_soc}
+- **Dữ Liệu Hiệu Quả & Chi Phí Ban Đầu**: {clinical_cost_data}
+
+Yêu cầu cấu trúc báo cáo y sinh học chuẩn quốc tế:
+1. **Thẩm Định Thiết Kế Nghiên Cứu (Study Design & GCP Compliance)**: Tiêu chuẩn thu nhận (Inclusion) và loại trừ (Exclusion), tính ngẫu nhiên mù đôi (Double-blind RCT), điểm kết thúc chính (Primary Endpoints - OS, PFS, ORR).
+2. **Phân Tích An Toàn & Quản Lý Tác Dụng Phụ (Adverse Events - AE/SAE)**: Cơ chế giám sát độc tính, kế hoạch giảm thiểu rủi ro (RMP) và ngưỡng ngừng thử nghiệm.
+3. **Mô Hình Đánh Giá Dược Kinh Tế (HEOR Analysis)**: Ước tính tỷ số gia tăng chi phí - hiệu quả (ICER per QALY) so với phác đồ hiện hành, đánh giá tác động ngân sách y tế (BIA).
+4. **Hồ Sơ Đệ Trình Hội Đồng Đạo Đức (IRB / Ethics Committee Dossier)**: Danh mục 5 lưu ý trọng yếu về quyền lợi bệnh nhân và văn bản đồng thuận tham gia (Informed Consent).`,
+    inputs: [
+      { key: 'drug_therapeutic_name', label: 'Tên Thuốc / Công Nghệ Điều Trị', placeholder: 'Ví dụ: Liệu pháp kháng thể đơn dòng điều trị miễn dịch ung thư Bio-X', defaultValue: 'Liệu pháp Miễn dịch Phối hợp Kháng Thể Đơn Dòng Mới (Anti-PD-L1 / VEGF inhibitor)' },
+      { key: 'target_indication_population', label: 'Chỉ Định & Bệnh Nhân Mục Tiêu', placeholder: 'Ví dụ: Ung thư phổi không tế bào nhỏ giai đoạn III-IV tiến triển', defaultValue: 'Bệnh nhân Ung thư biểu mô tế bào gan (HCC) tiến triển chưa qua điều trị toàn thân' },
+      { key: 'comparator_soc', label: 'Phác Đồ Đối Chứng (SOC)', placeholder: 'Ví dụ: Liệu pháp Sorafenib hoặc Hóa trị tiêu chuẩn', defaultValue: 'Phác đồ Tiêu chuẩn Lenvatinib / Sorafenib đơn trị liệu' },
+      { key: 'clinical_cost_data', label: 'Số Liệu Hiệu Quả & Chi Phí', placeholder: 'Ví dụ: Trung vị sống thêm không bệnh PFS 8.5 tháng vs 4.2 tháng, chi phí 45 triệu/chu kỳ', defaultValue: 'PFS trung vị đạt 9.8 tháng (vs 4.5 tháng SOC, HR=0.58), OS đạt 19.2 tháng, chi phí điều trị dự kiến 60 triệu VNĐ/tháng' }
+    ],
+    expectedOutputFormat: 'Bảng đối chiếu thử nghiệm lâm sàng RCT, phân tích chỉ số ICER/QALY và checklist đệ trình Hội đồng Đạo đức IRB.',
+    tags: ['Y Tế', 'Dược Phẩm', 'Lâm Sàng', 'HEOR', 'QALY', 'GCP'],
+    followUpChains: [
+      'Xây dựng cây quyết định Markov mô phỏng chi phí - hiệu quả trong khung thời gian 10 năm',
+      'Soạn thảo biểu mẫu theo dõi biến cố bất lợi nghiêm trọng (SAE Reporting Form)',
+      'Lập kế hoạch tiếp cận thị trường và đàm phán đưa vào danh mục Bảo hiểm Y tế'
+    ]
+  },
+
+  // 8. Technology & Cloud Architecture (Công Nghệ & Kiến Trúc Đám Mây)
+  {
+    id: 'tech-cloud-migration-audit',
+    industry: 'tech_architecture',
+    tier: 'executive',
+    standardCompliance: 'ISO-27001 / SOC-2 & AWS/GCP Well-Architected',
+    title: 'Thẩm Tra Kiến Trúc Cloud Zero-Trust & Lộ Trình Di Chuyển Hạ Tầng',
+    badge: 'Cloud & Cyber Security',
+    role: 'Giám Đốc Công Nghệ (CTO) & Chuyên Gia Kiến Trúc Đám Mây & An Ninh Mạng (Principal Cloud Architect)',
+    contextDesc: 'Đánh giá toàn diện kiến trúc hệ thống theo khung Well-Architected (Hiệu năng, Độ tin cậy, Chi phí, Bảo mật Zero-Trust), lập phương án di chuyển hạ tầng không gián đoạn (Zero-Downtime Migration).',
+    promptText: `Hãy thực hiện Thẩm Tra Kiến Trúc Hệ Thống & Lập Kế Hoạch Di Chuyển Lên Cloud cho:
+- **Hệ Thống Hiện Tại**: {current_system_stack}
+- **Quy Mô Tải & Dữ Liệu**: {scale_traffic_data}
+- **Yêu Cầu SLA & Bảo Mật**: {sla_security_reqs}
+- **Nền Tảng Đám Mây Mục Tiêu**: {target_cloud_platform}
+
+Cung cấp tài liệu thẩm tra kiến trúc chuẩn chuyên gia:
+1. **Phân Tích Khoảng Trống & Rủi Ro Hạ Tầng (Gap & Risk Audit)**: Rủi ro nghẽn cổ chai (Single Point of Failure), lỗ hổng an ninh dữ liệu trong quá trình truyền tải và lưu trữ (Data in-transit & at-rest).
+2. **Thiết Kế Kiến Trúc Mục Tiêu (Target Zero-Trust Architecture)**: Phân tầng Microservices / Containerization (Kubernetes), thiết lập VPC Private Subnet, IAM Role-based Least Privilege, và WAF chống DDoS.
+3. **Chiến Lược Di Chuyển Dữ Liệu Không Gián Đoạn (Zero-Downtime Cutover Plan)**: Lộ trình 5 bước áp dụng mô hình Strangler Fig hoặc Blue/Green Deployment kèm giải pháp đồng bộ dữ liệu song song CDC (Change Data Capture).
+4. **Ma Trận Tối Ưu Chi Phí & Kế Hoạch Phục Hồi Thảm Họa (FinOps & DR Plan)**: Chỉ số RPO < 5 phút, RTO < 15 phút, dự toán chi phí vận hành TCO trong 3 năm.`,
+    inputs: [
+      { key: 'current_system_stack', label: 'Hệ Thống & Tech Stack Hiện Tại', placeholder: 'Ví dụ: Monolith Java Spring Boot on-premise, MySQL 5.7 dung lượng 4TB', defaultValue: 'Hệ thống Core Banking/Thương mại điện tử Monolith PHP/Laravel kết hợp Oracle DB on-premises' },
+      { key: 'scale_traffic_data', label: 'Lưu Lượng & Quy Mô Dữ Liệu', placeholder: 'Ví dụ: 15,000 CCU, 50 triệu requests/ngày, database 6TB', defaultValue: '35,000 CCU giờ cao điểm, 120 triệu requests/ngày, Database 8.5TB tăng trưởng 300GB/tháng' },
+      { key: 'sla_security_reqs', label: 'Yêu Cầu SLA & Tuân Thủ', placeholder: 'Ví dụ: SLA 99.99%, tuân thủ PCI-DSS Level 1 và ISO 27001', defaultValue: 'SLA Cam kết 99.99% Uptime, Đạt chuẩn PCI-DSS Level 1 và Nghị định 13/2023/NĐ-CP về Bảo vệ dữ liệu cá nhân' },
+      { key: 'target_cloud_platform', label: 'Nền Tảng Cloud Dự Kiến', placeholder: 'Ví dụ: Google Cloud Platform (GKE + Cloud SQL) hoặc AWS', defaultValue: 'Google Cloud Platform (GKE Enterprise, Cloud Spanner, Cloud Armor, KMS)' }
+    ],
+    expectedOutputFormat: 'Sơ đồ luồng dữ liệu kiến trúc Markdown, bảng ma trận RPO/RTO thảm họa và checklist bảo mật ISO 27001.',
+    tags: ['Cloud', 'Kiến Trúc', 'Zero-Trust', 'DevOps', 'ISO-27001', 'FinOps'],
+    followUpChains: [
+      'Lập kịch bản diễn tập sự cố thảm họa (Disaster Recovery Simulation Drill)',
+      'Thiết kế đường ống CI/CD tự động quét mã độc và lỗ hổng bảo mật (DevSecOps Pipeline)',
+      'Xây dựng bảng tính FinOps tối ưu chi phí Reserved Instances vs Spot Instances'
+    ]
+  },
+
+  // 9. Supply Chain & Manufacturing (Chuỗi Cung Ứng & Sản Xuất Tinh Gọn)
+  {
+    id: 'supply-chain-lean-audit',
+    industry: 'supply_chain',
+    tier: 'executive',
+    standardCompliance: 'Lean Six Sigma & APICS / SCOR Model',
+    title: 'Tối Ưu Chuỗi Cung Ứng & Khắc Phục Hiệu Ứng Roi Da (Bullwhip Effect)',
+    badge: 'Supply Chain Resiliency',
+    role: 'Giám Đốc Chuỗi Cung Ứng (CSCO) & Chuyên Gia Đai Đen Lean Six Sigma',
+    contextDesc: 'Đánh giá toàn diện mô hình chuỗi cung ứng SCOR, triệt tiêu lãng phí Muda, kiểm soát mức tồn kho an toàn và thiết lập mạng lưới cung ứng linh hoạt.',
+    promptText: `Hãy thực hiện Thẩm Tra Chuỗi Cung Ứng & Thiết Kế Giải Pháp Tinh Gọn (Lean Operations) cho:
+- **Doanh Nghiệp / Chuỗi Ngành Hàng**: {supply_chain_business}
+- **Mạng Lưới Nhà Cung Cấp & Phân Phối**: {supplier_distributor_network}
+- **Vấn Đề Trọng Yếu Hiện Tại**: {core_bottleneck_issue}
+- **Mục Tiêu Cải Tiến Cốt Lõi**: {improvement_kpi_targets}
+
+Yêu cầu báo cáo quản trị chuỗi cung ứng chuyên nghiệp:
+1. **Phân Tích Căn Nguyên Hiệu Ứng Roi Da (Bullwhip Effect Diagnostics)**: Bóc tách sự sai lệch thông tin dự báo nhu cầu từ điểm bán lẻ (POS) qua nhà phân phối đến nhà máy sản xuất.
+2. **Mô Hình Quản Trị Tồn Kho Tối Ưu (Safety Stock & EOQ Matrix)**: Xác định điểm đặt hàng lại (ROP), công thức tính tồn kho an toàn bù đắp độ biến động Lead-time từ nhà cung cấp.
+3. **Kế Hoạch Tinh Gọn Lean Kaizen 5S & Triệt Tiêu Lãng Phí (Muda Reduction)**: Rút ngắn thời gian chuyển đổi sản xuất (SMED), tối ưu luồng nguyên vật liệu Value Stream Mapping (VSM).
+4. **Bảng Chỉ Số Đánh Giá Nhà Cung Cấp (Vendor Scorecard & SLA)**: Tiêu chí OTIF (On-Time In-Full), tỷ lệ sai hỏng PPM và kế hoạch đa dạng hóa nguồn cung cấp thay thế (Dual-Sourcing Strategy).`,
+    inputs: [
+      { key: 'supply_chain_business', label: 'Mô Hình Doanh Nghiệp / Sản Phẩm', placeholder: 'Ví dụ: Nhà máy sản xuất linh kiện điện tử và lắp ráp thiết bị gia dụng', defaultValue: 'Chuỗi Sản Xuất & Phân Phối Thiết Bị Điện Gia Dụng & FMCG Toàn Quốc' },
+      { key: 'supplier_distributor_network', label: 'Quy Mô Mạng Lưới Cung Ứng', placeholder: 'Ví dụ: 45 nhà cung ứng linh kiện (30% nhập khẩu), 3 tổng kho, 200 nhà phân phối', defaultValue: '60 Nhà cung ứng phụ tùng (40% từ nước ngoài), 4 Trung tâm phân phối (DC) và hơn 500 đại lý bán lẻ' },
+      { key: 'core_bottleneck_issue', label: 'Nút Thắt & Khủng Hoảng Cần Xử Lý', placeholder: 'Ví dụ: Tồn kho thành phẩm tăng 40% trong khi thiếu hụt chip vi xử lý đột xuất', defaultValue: 'Tồn kho tồn đọng quá hạn tăng 35%, chỉ số giao hàng đúng hạn OTIF sụt giảm xuống 78%, thời gian Lead-time nhập khẩu kéo dài từ 25 lên 45 ngày' },
+      { key: 'improvement_kpi_targets', label: 'Mục Tiêu KPI Kỳ Vọng', placeholder: 'Ví dụ: Nâng OTIF lên 95%, giảm chi phí lưu kho 20%', defaultValue: 'Nâng tỷ lệ OTIF lên >= 94%, cắt giảm 25% chi phí vốn lưu động trong tồn kho, rút ngắn thời gian đáp ứng đơn hàng' }
+    ],
+    expectedOutputFormat: 'Bảng tính toán tồn kho an toàn Safety Stock, sơ đồ chuỗi giá trị VSM và thẻ điểm Vendor Scorecard.',
+    tags: ['Chuỗi Cung Ứng', 'Lean Six Sigma', 'Tồn Kho', 'Logistics', 'OTIF', 'SCOR'],
+    followUpChains: [
+      'Thiết kế quy trình lập kế hoạch Kinh doanh & Vận hành tích hợp (Integrated S&OP Process)',
+      'Lập ma trận đánh giá rủi ro địa chính trị và cước vận tải biển toàn cầu',
+      'Xây dựng kịch bản kiểm soát chất lượng đầu vào theo chuẩn AQL'
+    ]
+  },
+
+  // 10. Education & Research (Tri Thức & Nghiên Cứu)
+  {
+    id: 'knowledge-architect-graph',
+    industry: 'education',
+    tier: 'specialist',
+    standardCompliance: 'Knowledge Graph & Semantic Web Standard',
+    title: 'Kiến Trúc Tri Thức & Khai Thác Dữ Liệu Đồ Thị (Knowledge Graph)',
+    badge: 'Knowledge Architect',
+    role: 'Chuyên gia Kiến trúc Tri thức (Knowledge Architect) & Biên tập viên Học thuật',
+    contextDesc: 'Chuyển đổi dữ liệu thô thành cấu trúc Đồ thị tri thức, phân tích đa chiều theo First Principles, và xác thực trích dẫn chuẩn học thuật.',
+    promptText: `Hãy đóng vai một Chuyên gia Kiến trúc Tri thức (Knowledge Architect) và Biên tập viên cao cấp. Nhiệm vụ của bạn là tối ưu hóa và chuyển đổi nguồn dữ liệu thô sau đây:
+
+- **Chủ đề / Lĩnh vực trọng tâm**: {topic}
+- **Nguồn dữ liệu thô (Raw Data)**: {raw_data}
+- **Góc độ phân tích ưu tiên**: {analysis_angles}
+
+Thực thi quy trình 3 bước chuẩn quốc tế:
+1. **Quy chuẩn hóa dữ liệu (Knowledge Graph)**: Chuyển đổi nội dung thô thành Đồ thị tri thức. Lập bảng xác định các Thực thể chính (Entities), Quan hệ (Relationships) và Thuộc tính (Attributes).
+2. **Tư duy đa chiều & Xác thực (First Principles Thinking)**: Phân tích khái niệm dưới các góc độ đã chọn. Trích dẫn nguồn sơ cấp/học thuật uy tín. Gắn nhãn '[Cần kiểm chứng]' cho thông tin thiếu độ tin cậy.
+3. **Chỉ ra lỗ hổng tri thức (Knowledge Gaps)**: Phát hiện điểm mù hoặc thiên kiến trong dữ liệu thô và đề xuất tối thiểu 3 nguồn tài liệu học thuật / báo cáo chuyên sâu để bổ sung.`,
+    inputs: [
+      { key: 'topic', label: 'Chủ Đề / Lĩnh Vực', placeholder: 'Ví dụ: Tác động của AI tạo sinh lên thị trường lao động', defaultValue: 'Tác động của Trí tuệ nhân tạo (Generative AI) lên nền kinh tế tri thức' },
+      { key: 'raw_data', label: 'Nguồn Dữ Liệu Thô (Văn bản chưa cấu trúc)', placeholder: 'Dán đoạn văn bản, nhận định, bài viết thô cần phân tích...', defaultValue: 'AI đang làm mất việc làm của mọi người, đặc biệt là dân văn phòng. ChatGPT ra đời làm mấy người viết lách, code, thiết kế lo sốt vó. Nhờ có nó mà các công ty tiết kiệm được tiền trả lương, nhưng mà nhiều người nghèo đi. Tuy nhiên cũng có người nói nó tạo ra việc mới, nhưng chưa thấy rõ.', type: 'textarea' },
+      { key: 'analysis_angles', label: 'Góc Độ Phân Tích', placeholder: 'Ví dụ: Kinh tế, Lịch sử, Văn hóa', defaultValue: 'Kinh tế học vĩ mô, Lịch sử công nghệ, Xã hội học' }
+    ],
+    expectedOutputFormat: 'Bảng Đồ thị Tri thức (Entity-Relationship), phân tích First Principles 3 góc độ, và checklist 3 tài liệu học thuật bổ sung định dạng Markdown.',
+    tags: ['Knowledge Graph', 'Nghiên Cứu', 'Học Thuật', 'First Principles', 'Dữ Liệu'],
+    followUpChains: [
+      'Lập sơ đồ tư duy (Mindmap) chi tiết hóa các khía cạnh liên quan',
+      'Đề xuất bộ từ khóa ngữ nghĩa (Semantic Keywords) để truy vấn CSDL mở rộng',
+      'Chuyển đổi báo cáo này thành đề cương bài giảng học thuật dài 45 phút'
+    ]
   }
 ];
 
@@ -214,6 +410,8 @@ const INDUSTRY_PROMPT_TEMPLATES_EN: IndustryPromptTemplate[] = [
   {
     id: 'mkt-growth-strategy',
     industry: 'marketing',
+    tier: 'executive',
+    standardCompliance: 'Full-Funnel CRO & Zero-Ad-Waste',
     title: 'Multi-Channel Growth Strategy & Full-Funnel Conversion Matrix',
     badge: 'Marketing Matrix',
     role: 'Principal Chief Marketing Officer (CMO) & Growth Performance Architect',
@@ -237,11 +435,18 @@ Deliver a structured 5-part strategic matrix in English:
       { key: 'usp_advantage', label: 'Unique Competitive Edge (USP)', placeholder: 'e.g., Real-time inventory sync under 1 second with predictive AI demand forecasting', defaultValue: 'Real-time multi-channel inventory reconciliation with autonomous AI livestream copywriter' }
     ],
     expectedOutputFormat: 'Markdown strategic matrix table, budget allocation breakdowns, and 3 full creative ad copy scripts in English.',
-    tags: ['Marketing', 'Growth', 'Full-Funnel', 'Ad Copy', 'CRO']
+    tags: ['Marketing', 'Growth', 'Full-Funnel', 'Ad Copy', 'CRO'],
+    followUpChains: [
+      'Draft a high-converting 7-stage automated trial onboarding email sequence',
+      'Generate an empirical CAC vs. LTV payback period simulation model',
+      'Design an omnichannel retargeting matrix for abandoned cart visitors'
+    ]
   },
   {
     id: 'mkt-viral-content',
     industry: 'marketing',
+    tier: 'specialist',
+    standardCompliance: 'High-Retention Algorithmic Framework',
     title: 'Viral Short-Form Storyboard & 30-Day Content Matrix',
     badge: 'Viral Engine',
     role: 'Principal Short-Form Creative Director (TikTok, Reels, YouTube Shorts)',
@@ -261,13 +466,20 @@ Provide deliverables in structured English:
       { key: 'conversion_goal', label: 'Primary Conversion Goal', placeholder: 'e.g., Drive 500 email subscribers to private newsletter', defaultValue: 'Direct traffic to flagship storefront with a VIP promo code claim' }
     ],
     expectedOutputFormat: '30-day editorial calendar table and 3 production-ready shot-by-shot storyboards in English.',
-    tags: ['TikTok', 'Reels', 'Shorts', 'Viral Engine', 'Hooks']
+    tags: ['TikTok', 'Reels', 'Shorts', 'Viral Engine', 'Hooks'],
+    followUpChains: [
+      'Convert storyboards into a 1-day batch filming execution checklist',
+      'Provide 10 high-velocity trend sound pairing recommendations',
+      'Architect a 2-hour interactive high-conversion livestream script'
+    ]
   },
 
   // 2. Real Estate (Bất Động Sản)
   {
     id: 'real-estate-project-pitch',
     industry: 'real_estate',
+    tier: 'executive',
+    standardCompliance: 'RICS / Valuation Investment Standard',
     title: 'Commercial Property Prospectus & Asset Valuation Analysis',
     badge: 'Real Estate Matrix',
     role: 'Senior Real Estate Investment Banker & Asset Valuation Specialist',
@@ -290,13 +502,20 @@ Deliver an institutional analysis in English:
       { key: 'legal_and_progress', label: 'Permits & Delivery Status', placeholder: 'e.g., Fully permitted masterplan, estimated topping off Q4 2026', defaultValue: 'Approved Masterplan zoning & foundation permit granted, structural completion projected Q2 2027, freehold title' }
     ],
     expectedOutputFormat: 'Pro-forma financial returns table, infrastructure catalyst matrix, and executive objection handling scripts.',
-    tags: ['Real Estate', 'ROI Analysis', 'Investment Prospectus', 'Asset Valuation', 'Sales Pitch']
+    tags: ['Real Estate', 'ROI Analysis', 'Investment Prospectus', 'Asset Valuation', 'Sales Pitch'],
+    followUpChains: [
+      'Generate a 20-year amortized debt financing cash-flow schedule',
+      'Draft an institutional letter of intent (LOI) for anchor tenant leasing',
+      'Formulate a sensitivity matrix for interest rate shifts vs cap rate compression'
+    ]
   },
 
   // 3. Legal & Corporate Compliance (Luật & Pháp Lý Doanh Nghiệp)
   {
     id: 'legal-contract-audit',
     industry: 'legal',
+    tier: 'executive',
+    standardCompliance: 'VIAC & International Commercial Law Compliant',
     title: 'Contract Risk Audit & Redline Clause Review',
     badge: 'Legal Shield',
     role: 'Principal Commercial Transactions Counsel & M&A Legal Auditor',
@@ -319,13 +538,20 @@ Provide an exhaustive legal memorandum in English:
       { key: 'governing_law', label: 'Governing Jurisdiction', placeholder: 'e.g., State of Delaware / International Commercial Law', defaultValue: 'State of Delaware Commercial Law & International Trade Principles' }
     ],
     expectedOutputFormat: '3-column Markdown audit table: [Existing Clause] - [Identified Legal Hazard] - [Proposed Redline Drafting].',
-    tags: ['Legal Audit', 'Contract Review', 'Indemnity', 'Intellectual Property', 'Commercial Law']
+    tags: ['Legal Audit', 'Contract Review', 'Indemnity', 'Intellectual Property', 'Commercial Law'],
+    followUpChains: [
+      'Draft a reciprocal Data Processing Addendum (DPA) adhering to GDPR regulations',
+      'Compose an executive settlement negotiation term sheet for disputed claims',
+      'Audit cross-border intellectual property ownership assignment provisions'
+    ]
   },
 
   // 4. Finance & Corporate Forensics (Tài Chính & Thẩm Định Doanh Nghiệp)
   {
     id: 'fin-statement-forensics',
     industry: 'finance',
+    tier: 'executive',
+    standardCompliance: 'IFRS / VAS & CFA Forensic Standard',
     title: 'Financial Statement Forensics & Cash Flow Risk Audit',
     badge: 'Finance Matrix',
     role: 'Chief Financial Officer (CFO) & Chartered Financial Analyst (CFA) Forensics Specialist',
@@ -352,13 +578,20 @@ Deliver an institutional financial intelligence memorandum in English:
       { key: 'analysis_objective', label: 'Audit Objective', placeholder: 'e.g., Underwrite $10M revolving credit facility', defaultValue: 'Institutional credit underwriting for working capital loan approval and internal default scoring' }
     ],
     expectedOutputFormat: '3-stage DuPont decomposition table, liquidity ratio matrix, 5 forensic red flags, and credit risk rating memorandum in English.',
-    tags: ['Finance', 'Forensic Analysis', 'Cash Flow', 'DuPont', 'Credit Rating', 'Valuation']
+    tags: ['Finance', 'Forensic Analysis', 'Cash Flow', 'DuPont', 'Credit Rating', 'Valuation'],
+    followUpChains: [
+      'Build a 13-week rolling cash flow forecasting model under liquidity distress',
+      'Calculate Altman Z-Score and Beneish M-Score for earnings manipulation detection',
+      'Structure a covenant-lite debt restructuring proposal for bank syndicates'
+    ]
   },
 
   // 5. Procurement & Tender Bidding (Đấu Thầu & Quản Lý Dự Án)
   {
     id: 'procurement-tender-audit',
     industry: 'procurement',
+    tier: 'specialist',
+    standardCompliance: 'FIDIC & Government Tender Regulations',
     title: 'RFP/Tender Dossier Audit & Contractor Competency Matrix',
     badge: 'Tender Matrix',
     role: 'Principal Procurement Director & Strategic Commercial Bidding Lead',
@@ -384,13 +617,20 @@ Deliver an actionable commercial bidding memorandum in English:
       { key: 'contractor_capacity', label: 'Contractor Capacity', placeholder: 'e.g., $22M average turnover, 3 similar contracts', defaultValue: '3-year average turnover $24M, 2 similar reference contracts ($7M & $11M), 35 certified senior cloud architects' }
     ],
     expectedOutputFormat: 'Go/No-go gate matrix table, 10-point technical scoring checklist, and formal RFP clarification inquiry draft in English.',
-    tags: ['Procurement', 'Tender', 'RFP', 'Bidding', 'Project Management', 'Scoring Matrix']
+    tags: ['Procurement', 'Tender', 'RFP', 'Bidding', 'Project Management', 'Scoring Matrix'],
+    followUpChains: [
+      'Draft a formal tender clarification letter challenging restrictive vendor clauses',
+      'Generate a resource allocation Gantt schedule highlighting critical path milestones',
+      'Calculate unit cost breakdowns and competitive discount thresholds'
+    ]
   },
 
   // 6. Education & Academic Pedagogy (Giáo Dục & Đào Tạo)
   {
     id: 'edu-curriculum-design',
     industry: 'education',
+    tier: 'specialist',
+    standardCompliance: 'Bloom Cognitive Taxonomy & AACSB / ABET',
     title: 'Bloom Taxonomy Curriculum Design & Competency Rubric',
     badge: 'Edu Architect',
     role: 'Principal Instructional Designer & Modern Pedagogical Strategist',
@@ -413,7 +653,154 @@ Provide the complete instructional architecture in English:
       { key: 'teaching_methodology', label: 'Instructional Method', placeholder: 'e.g., Project-Based Learning (PBL) with real-world case simulations', defaultValue: 'Project-Based Learning (PBL) paired with micro-coaching and live case simulations' }
     ],
     expectedOutputFormat: 'Detailed multi-session syllabus breakdown, 4-tier competency rubric, and Socratic classroom discussion prompts.',
-    tags: ['Education', 'Instructional Design', 'Bloom Taxonomy', 'Rubric Matrix', 'PBL']
+    tags: ['Education', 'Instructional Design', 'Bloom Taxonomy', 'Rubric Matrix', 'PBL'],
+    followUpChains: [
+      'Create a formative 20-item diagnostic knowledge assessment bank',
+      'Draft a comprehensive teaching assistant handbook and grading guide',
+      'Formulate post-course instructional efficacy survey metrics'
+    ]
+  },
+
+  // 7. Healthcare & Biotech (Y Tế & Dược Sinh Học)
+  {
+    id: 'healthcare-clinical-audit',
+    industry: 'healthcare',
+    tier: 'executive',
+    standardCompliance: 'GCP / ICH & FDA / EMA Regulatory Protocol',
+    title: 'Clinical Trial Protocol Audit & Health Economics Outcomes Research (HEOR)',
+    badge: 'Clinical Protocol',
+    role: 'Chief Medical Officer (CMO) & Principal Health Economics Specialist (HEOR)',
+    contextDesc: 'Audits randomized clinical trial protocols, evaluates inclusion/exclusion criteria, assesses ICER/QALY pharmacoeconomic metrics, and ensures GCP/IRB regulatory compliance.',
+    promptText: `Execute an Institutional Clinical Protocol & Pharmacoeconomic Evaluation for:
+- **Therapeutic Candidate / Novel Agent**: {drug_therapeutic_name}
+- **Target Indication & Patient Cohort**: {target_indication_population}
+- **Comparator Standard of Care (SOC)**: {comparator_soc}
+- **Clinical Efficacy & Pricing Parameters**: {clinical_cost_data}
+
+Deliver an international clinical research memorandum in English:
+1. **Trial Protocol & GCP Compliance Underwriting**: Inclusion/Exclusion rigor, Double-blind RCT randomization integrity, and Primary/Secondary Endpoints (PFS, OS, ORR, Biomarkers).
+2. **Adverse Event & Pharmacovigilance Architecture (AE/SAE)**: Toxicity monitoring schedules, Risk Management Plan (RMP), and pre-defined study stopping boundaries.
+3. **Health Economics & Outcomes Research (HEOR)**: Incremental Cost-Effectiveness Ratio (ICER per QALY) calculation, Willingness-to-Pay threshold comparison, and Budget Impact Analysis (BIA).
+4. **Institutional Review Board (IRB) Ethics Dossier**: 5 pivotal patient safety safeguards and Informed Consent protocol verification.`,
+    inputs: [
+      { key: 'drug_therapeutic_name', label: 'Therapeutic Molecule / Technology', placeholder: 'e.g., Novel bispecific antibody immunotherapy candidate Bio-X', defaultValue: 'Novel Dual-Action Monoclonal Antibody Combination (Anti-PD-L1 / VEGF Inhibitor)' },
+      { key: 'target_indication_population', label: 'Target Indication & Cohort', placeholder: 'e.g., Advanced unresectable Stage IV Non-Small Cell Lung Cancer', defaultValue: 'Advanced Unresectable Hepatocellular Carcinoma (HCC) with No Prior Systemic Therapy' },
+      { key: 'comparator_soc', label: 'Standard of Care Comparator', placeholder: 'e.g., Standard Lenvatinib or Sorafenib monotherapy', defaultValue: 'Standard-of-Care Sorafenib / Lenvatinib Single-Agent Regimen' },
+      { key: 'clinical_cost_data', label: 'Efficacy & Pharmacoeconomic Data', placeholder: 'e.g., Median PFS 9.8 months vs 4.5 months, $3,200/month cycle cost', defaultValue: 'Median PFS 9.8 months (vs 4.5 months SOC, HR=0.58), Median OS 19.2 months, Estimated therapy cost $2,800 USD/month' }
+    ],
+    expectedOutputFormat: 'Double-blind RCT protocol comparison table, ICER/QALY calculation model, and IRB ethics dossier checklist.',
+    tags: ['Healthcare', 'Clinical Trials', 'HEOR', 'QALY', 'GCP', 'FDA Compliance'],
+    followUpChains: [
+      'Construct a 10-year Markov state-transition model for pharmacoeconomic modeling',
+      'Draft a standardized Serious Adverse Event (SAE) reporting protocol',
+      'Formulate national reimbursement dossier arguments for health authorities'
+    ]
+  },
+
+  // 8. Technology & Cloud Architecture (Kiến Trúc Cloud & An Ninh)
+  {
+    id: 'tech-cloud-migration-audit',
+    industry: 'tech_architecture',
+    tier: 'executive',
+    standardCompliance: 'ISO-27001 / SOC-2 & AWS/GCP Well-Architected',
+    title: 'Zero-Trust Cloud Architecture & Migration Resiliency Audit',
+    badge: 'Cloud & Cyber Security',
+    role: 'Chief Technology Officer (CTO) & Principal Cloud Security Architect',
+    contextDesc: 'Audits mission-critical infrastructure under the Well-Architected Framework (Reliability, Performance, Zero-Trust Security, Cost Optimization), designing zero-downtime cutover blueprints.',
+    promptText: `Execute an Institutional Cloud Architecture & Zero-Downtime Migration Audit for:
+- **Legacy System & Current Stack**: {current_system_stack}
+- **Traffic Concurrency & Storage Scale**: {scale_traffic_data}
+- **SLA Uptime & Regulatory Compliance**: {sla_security_reqs}
+- **Target Cloud Ecosystem**: {target_cloud_platform}
+
+Deliver an enterprise cloud architecture memorandum in English:
+1. **Infrastructure Gap & Vulnerability Audit**: Single point of failure (SPOF) bottlenecks, data encryption gaps (at-rest & in-transit), and legacy technical debt.
+2. **Target Zero-Trust Microservices Topology**: Containerized Kubernetes cluster design, Private VPC subnet segmentation, IAM role-based least privilege, and Layer 7 WAF DDoS mitigation.
+3. **Zero-Downtime Data Migration & Cutover Blueprint**: 5-step Strangler Fig or Blue/Green migration roadmap with asynchronous Change Data Capture (CDC) replication.
+4. **FinOps Optimization & Disaster Recovery (DR) Plan**: Enforcing RPO < 5 minutes, RTO < 15 minutes, with a 3-year Total Cost of Ownership (TCO) efficiency model.`,
+    inputs: [
+      { key: 'current_system_stack', label: 'Current Legacy Architecture', placeholder: 'e.g., On-premise monolithic Java Spring Boot with Oracle 11g database', defaultValue: 'Enterprise Monolithic Core Transaction System with On-Premise Relational DB Cluster' },
+      { key: 'scale_traffic_data', label: 'Traffic Volume & Data Scale', placeholder: 'e.g., 30,000 peak CCU, 100M API requests/day, 8TB data', defaultValue: '35,000 peak CCU, 120M daily API transactions, 8.5TB transactional database with 300GB monthly delta' },
+      { key: 'sla_security_reqs', label: 'SLA & Security Mandates', placeholder: 'e.g., 99.99% uptime, PCI-DSS Level 1 and ISO 27001 certified', defaultValue: '99.99% Uptime SLA commitment, PCI-DSS Level 1, ISO-27001, and SOC-2 Type II certification standards' },
+      { key: 'target_cloud_platform', label: 'Target Cloud Infrastructure', placeholder: 'e.g., Google Cloud Platform (GKE + Cloud Spanner)', defaultValue: 'Google Cloud Platform (GKE Enterprise, Cloud Spanner, Cloud Armor, Secret Manager)' }
+    ],
+    expectedOutputFormat: 'Markdown cloud architecture data flow diagram, disaster recovery RPO/RTO matrix, and ISO-27001 security compliance checklist.',
+    tags: ['Cloud', 'Architecture', 'Zero-Trust', 'DevOps', 'ISO-27001', 'FinOps'],
+    followUpChains: [
+      'Design an automated DevSecOps CI/CD pipeline with static and dynamic vulnerability scanning',
+      'Conduct a full FinOps compute reserve vs spot instance arbitrage model',
+      'Draft a comprehensive multi-region disaster recovery simulation drill'
+    ]
+  },
+
+  // 9. Supply Chain & Manufacturing (Chuỗi Cung Ứng & Sản Xuất Tinh Gọn)
+  {
+    id: 'supply-chain-lean-audit',
+    industry: 'supply_chain',
+    tier: 'executive',
+    standardCompliance: 'Lean Six Sigma & APICS / SCOR Model',
+    title: 'Supply Chain Resiliency & Bullwhip Effect Mitigation Matrix',
+    badge: 'Supply Chain Resiliency',
+    role: 'Chief Supply Chain Officer (CSCO) & Lean Six Sigma Master Black Belt',
+    contextDesc: 'Audits end-to-end SCOR supply chain networks, eliminates Muda waste, optimizes safety stock buffers, and designs resilient dual-sourcing architectures.',
+    promptText: `Execute an End-to-End Supply Chain Audit & Lean Operations Optimization for:
+- **Enterprise / Industry Vertical**: {supply_chain_business}
+- **Supplier & Distribution Topology**: {supplier_distributor_network}
+- **Core Operational Bottleneck**: {core_bottleneck_issue}
+- **Target Performance Milestones (KPIs)**: {improvement_kpi_targets}
+
+Deliver an institutional supply chain operations playbook in English:
+1. **Bullwhip Effect & Demand Distortion Diagnostics**: Isolating information lag from point-of-sale (POS) retail channels through regional distribution centers to tier-1 manufacturing hubs.
+2. **Dynamic Safety Stock & Reorder Point (ROP) Model**: Multi-echelon inventory optimization formula accounting for lead-time volatility and service level targets (95-98%).
+3. **Lean Kaizen & Value Stream Mapping (VSM)**: Eliminating Muda across transit delays, setup changeover (SMED), and unsynchronized batch processing.
+4. **Vendor Performance Scorecard & Dual-Sourcing Strategy**: Establishing On-Time In-Full (OTIF) thresholds, PPM defect caps, and resilient supplier diversification contingencies.`,
+    inputs: [
+      { key: 'supply_chain_business', label: 'Business Model / Product Category', placeholder: 'e.g., Multi-tier consumer electronics & hardware manufacturing', defaultValue: 'Omnichannel Consumer Durables & High-Turnover Household Appliances' },
+      { key: 'supplier_distributor_network', label: 'Supplier & Network Scale', placeholder: 'e.g., 50 component suppliers (35% foreign), 4 distribution hubs, 600 retail stores', defaultValue: '60 component suppliers (40% cross-border maritime), 4 central distribution hubs (DCs), and 500+ regional retail partners' },
+      { key: 'core_bottleneck_issue', label: 'Critical Supply Chain Bottleneck', placeholder: 'e.g., Inventory carrying cost up 35%, lead times spiked from 20 to 50 days', defaultValue: 'Inventory carrying cost surged 35% with aged stock, OTIF delivery rate degraded to 78%, supplier lead-time increased from 25 to 45 days' },
+      { key: 'improvement_kpi_targets', label: 'Expected Target KPIs', placeholder: 'e.g., OTIF >= 95%, 25% working capital reduction', defaultValue: 'Achieve OTIF >= 94%, reduce working capital locked in excess safety stock by 25%, and compress order fulfillment cycle time' }
+    ],
+    expectedOutputFormat: 'Dynamic Safety Stock calculation table, Value Stream Map (VSM) stage breakdown, and Vendor Evaluation Scorecard rubric.',
+    tags: ['Supply Chain', 'Lean Six Sigma', 'Inventory', 'Logistics', 'OTIF', 'SCOR'],
+    followUpChains: [
+      'Design an Integrated Sales & Operations Planning (S&OP) monthly executive cadence',
+      'Formulate a geopolitical and maritime freight rate risk contingency plan',
+      'Establish statistical process control (SPC) charts for incoming material quality'
+    ]
+  },
+
+  // 10. Education & Research (Tri Thức & Nghiên Cứu)
+  {
+    id: 'knowledge-architect-graph',
+    industry: 'education',
+    tier: 'specialist',
+    standardCompliance: 'Knowledge Graph & Semantic Web Standard',
+    title: 'Knowledge Architecture & Semantic Graph Extraction',
+    badge: 'Knowledge Architect',
+    role: 'Principal Knowledge Architect & Academic Editor',
+    contextDesc: 'Transforms unstructured raw data into Entity-Relationship knowledge graphs, applies First Principles analysis across multiple domains, and enforces rigorous academic citations.',
+    promptText: `Act as a Principal Knowledge Architect and Academic Editor. Your objective is to optimize and structure the following raw data into a formal knowledge framework:
+
+- **Core Topic / Domain**: {topic}
+- **Unstructured Raw Data**: {raw_data}
+- **Primary Analytical Angles**: {analysis_angles}
+
+Execute a rigorous 3-step international standard protocol in English:
+1. **Knowledge Graph Structuring (Entity Extraction)**: Convert the raw narrative into a Knowledge Graph matrix. Identify core Entities, Relationships, and Attributes/Implications.
+2. **First Principles Thinking & Citation Validation**: Deconstruct the core arguments through the chosen analytical lenses. Ground all insights in authoritative academic or primary sources. Explicitly tag unreliable or anecdotal claims with '[Requires Verification]'.
+3. **Knowledge Gap Identification (Blind Spots)**: Pinpoint logical fallacies, cognitive biases, or missing dimensions in the raw data, proposing at least 3 specific academic papers or institutional reports to bridge these gaps.`,
+    inputs: [
+      { key: 'topic', label: 'Topic / Core Domain', placeholder: 'e.g., The impact of Generative AI on the labor market', defaultValue: 'Generative AI\'s Structural Impact on the Global Knowledge Economy' },
+      { key: 'raw_data', label: 'Unstructured Raw Data', placeholder: 'Paste the rough draft, article, or opinion piece here...', defaultValue: 'AI is taking everyone\'s jobs, especially office workers. ChatGPT came out and now writers, coders, and designers are freaking out. Companies are saving money on salaries, but many people are getting poorer. Some say it creates new jobs, but it\'s not clear yet.', type: 'textarea' },
+      { key: 'analysis_angles', label: 'Analytical Angles', placeholder: 'e.g., Economics, History, Culture', defaultValue: 'Macroeconomics, History of Technological Revolutions, and Sociology of Work' }
+    ],
+    expectedOutputFormat: 'Entity-Relationship Knowledge Graph table, 3-lens First Principles analysis, and a Markdown checklist of 3 supplemental academic sources.',
+    tags: ['Knowledge Graph', 'Research', 'Academic', 'First Principles', 'Data Structuring'],
+    followUpChains: [
+      'Generate a comprehensive hierarchical Mindmap breaking down related sub-domains',
+      'Provide an advanced Semantic Search query string matrix for further literature review',
+      'Convert this structured report into a 45-minute academic lecture syllabus'
+    ]
   }
 ];
 

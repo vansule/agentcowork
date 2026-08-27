@@ -95,17 +95,34 @@ export interface SharedReport {
   chartData?: Array<{ name: string; value: number; [key: string]: any }>;
 }
 
+export type IndustrySector = 
+  | 'marketing' 
+  | 'real_estate' 
+  | 'legal' 
+  | 'finance' 
+  | 'procurement' 
+  | 'education' 
+  | 'healthcare' 
+  | 'tech_architecture' 
+  | 'supply_chain';
+
+export type IndustryTier = 'executive' | 'specialist' | 'operational';
+
 export interface IndustryPromptTemplate {
   id: string;
-  industry: 'marketing' | 'real_estate' | 'legal' | 'education' | 'finance' | 'procurement';
+  industry: IndustrySector;
+  tier?: IndustryTier;
+  standardCompliance?: string;
   title: string;
   badge: string;
   role: string;
   contextDesc: string;
   promptText: string;
-  inputs: { key: string; label: string; placeholder: string; defaultValue: string }[];
+  inputs: { key: string; label: string; placeholder: string; defaultValue: string; type?: 'text' | 'textarea' }[];
   expectedOutputFormat: string;
   tags: string[];
+  followUpChains?: string[];
+  keyRiskAuditChecklist?: string[];
 }
 
 export type ComparisonMode = 'contract_redline' | 'vendor_quote' | 'general_diff' | 'financial_comparison';

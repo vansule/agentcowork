@@ -8,8 +8,17 @@ declare global {
   }
 }
 
-// Default GA4 Measurement ID (Can be configured via env or settings)
-export const GA_MEASUREMENT_ID = (import.meta as any).env?.VITE_GA_MEASUREMENT_ID || 'G-OMNICOWORK';
+// Default GA4 Measurement ID
+export const GA_MEASUREMENT_ID = (import.meta as any).env?.VITE_GA_MEASUREMENT_ID || 'G-Z554Q6109X';
+
+export function trackPageView(pagePath: string, pageTitle?: string) {
+  if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+    window.gtag('event', 'page_view', {
+      page_path: pagePath,
+      page_title: pageTitle || document.title,
+    });
+  }
+}
 
 export function initGA(measurementId: string = GA_MEASUREMENT_ID) {
   if (typeof window === 'undefined' || !measurementId) return;
@@ -35,16 +44,21 @@ export function initGA(measurementId: string = GA_MEASUREMENT_ID) {
 }
 
 // Track specific high-value user milestones (Key signals for app traction)
-export function trackEvent(action: string, category: string, label?: string, value?: number) {
+export function trackEvent(action: string, categoryOrParams?: string | Record<string, any>, label?: string, value?: number) {
   try {
     if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
-      window.gtag('event', action, {
-        event_category: category,
-        event_label: label,
-        value: value,
-      });
+      if (typeof categoryOrParams === 'object' && categoryOrParams !== null) {
+        window.gtag('event', action, categoryOrParams);
+      } else {
+        window.gtag('event', action, {
+          event_category: categoryOrParams || 'general',
+          event_label: label,
+          value: value,
+        });
+      }
     }
     // Also record local engagement telemetry for surge calculation
+    const category = typeof categoryOrParams === 'string' ? categoryOrParams : 'general';
     recordLocalMilestone(action, category);
   } catch (e) {
     // Silent fail if adblocker or offline

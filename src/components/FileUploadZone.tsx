@@ -17,6 +17,7 @@ import {
   AlertCircle
 } from 'lucide-react';
 import { FileAttachment } from '../types';
+import { parseUploadedFile } from '../utils/documentParser';
 import { WorkspaceTreeExplorer } from './WorkspaceTreeExplorer';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -93,80 +94,28 @@ export const FileUploadZone: React.FC<FileUploadZoneProps> = ({
       return null;
     }
 
-    const mimeType = file.type || 'application/octet-stream';
-    const name = file.name;
-    const size = file.size;
-
-    let category: FileAttachment['category'] = 'document';
-    if (mimeType.startsWith('image/')) category = 'image';
-    else if (name.endsWith('.csv') || name.endsWith('.tsv') || name.endsWith('.xlsx') || name.endsWith('.xls')) category = 'data';
-    else if (
-      name.endsWith('.js') || 
-      name.endsWith('.ts') || 
-      name.endsWith('.tsx') || 
-      name.endsWith('.jsx') || 
-      name.endsWith('.py') || 
-      name.endsWith('.html') || 
-      name.endsWith('.css') || 
-      name.endsWith('.json') || 
-      name.endsWith('.sql') ||
-      name.endsWith('.sh') ||
-      name.endsWith('.yml') ||
-      name.endsWith('.yaml') ||
-      name.endsWith('.go') ||
-      name.endsWith('.rs') ||
-      name.endsWith('.java') ||
-      name.endsWith('.cpp') ||
-      name.endsWith('.c') ||
-      name.endsWith('.env.example')
-    ) category = 'code';
-
-    if (mimeType.startsWith('image/')) {
-      const dataUrl = await new Promise<string>((resolve) => {
-        const reader = new FileReader();
-        reader.onload = (e) => resolve(e.target?.result as string);
-        reader.readAsDataURL(file);
-      });
-      return { name, type: mimeType, size, dataUrl, category, relativePath, folderName };
-    } else if (
-      mimeType.startsWith('text/') || 
-      name.endsWith('.txt') || 
-      name.endsWith('.md') || 
-      name.endsWith('.csv') || 
-      name.endsWith('.tsv') || 
-      name.endsWith('.json') ||
-      name.endsWith('.js') ||
-      name.endsWith('.ts') ||
-      name.endsWith('.tsx') ||
-      name.endsWith('.jsx') ||
-      name.endsWith('.py') ||
-      name.endsWith('.html') ||
-      name.endsWith('.css') ||
-      name.endsWith('.sql') ||
-      name.endsWith('.sh') ||
-      name.endsWith('.yml') ||
-      name.endsWith('.yaml') ||
-      name.endsWith('.go') ||
-      name.endsWith('.rs') ||
-      name.endsWith('.java') ||
-      name.endsWith('.cpp') ||
-      name.endsWith('.c') ||
-      name.endsWith('.xml')
-    ) {
-      const textContent = await new Promise<string>((resolve) => {
-        const reader = new FileReader();
-        reader.onload = (e) => resolve(e.target?.result as string);
-        reader.readAsText(file, 'UTF-8');
-      });
-      return { name, type: mimeType, size, textContent, category, relativePath, folderName };
-    } else {
-      // PDF or binary documents
-      const dataUrl = await new Promise<string>((resolve) => {
-        const reader = new FileReader();
-        reader.onload = (e) => resolve(e.target?.result as string);
-        reader.readAsDataURL(file);
-      });
-      return { name, type: mimeType, size, dataUrl, category, relativePath, folderName };
+    try {
+      const parsed = await parseUploadedFile(file);
+      return {
+        name: parsed.name || file.name,
+        type: parsed.type || file.type || 'application/octet-stream',
+        size: parsed.size || file.size,
+        textContent: parsed.textContent,
+        dataUrl: parsed.dataUrl,
+        category: parsed.category || 'document',
+        relativePath,
+        folderName,
+      };
+    } catch (err) {
+      console.warn('Error processing file:', err);
+      return {
+        name: file.name,
+        type: file.type || 'application/octet-stream',
+        size: file.size,
+        category: 'document',
+        relativePath,
+        folderName,
+      };
     }
   };
 
@@ -259,9 +208,8 @@ export const FileUploadZone: React.FC<FileUploadZoneProps> = ({
         ref={fileInputRef}
         type="file"
         multiple
-        accept=".txt,.md,.pdf,.csv,.tsv,.json,.js,.ts,.tsx,.jsx,.py,.html,.css,.sql,.sh,.yml,.yaml,image/*"
         onChange={handleFileChange}
-        className="hidden"
+        className="w-0 h-0 absolute opacity-0 overflow-hidden z-[-1]"
         id={inputId}
       />
 
@@ -274,7 +222,7 @@ export const FileUploadZone: React.FC<FileUploadZoneProps> = ({
         webkitdirectory="true"
         directory="true"
         onChange={handleFolderChange}
-        className="hidden"
+        className="w-0 h-0 absolute opacity-0 overflow-hidden z-[-1]"
         id={`${inputId}-folder`}
       />
 
@@ -297,27 +245,23 @@ export const FileUploadZone: React.FC<FileUploadZoneProps> = ({
       {/* Action Buttons for Files and Folders (if showFolderOption enabled) */}
       {showFolderOption && (
         <div className="grid grid-cols-2 gap-2">
-          <button
-            type="button"
+          <label
+            htmlFor={isLoading || isReadingFolder ? undefined : inputId}
             id="cowork-add-files-btn"
-            onClick={() => fileInputRef.current?.click()}
-            disabled={isLoading || isReadingFolder}
-            className="py-2.5 px-3 rounded-xl bg-[#FFFFFF] hover:bg-[#FAF8F5] border border-[#DCD6CC] hover:border-[#CC6B49] text-xs font-semibold text-[#2D2B28] flex items-center justify-center gap-2 transition-all cursor-pointer shadow-2xs group"
+            className={`py-2.5 px-3 rounded-xl bg-[#FFFFFF] hover:bg-[#FAF8F5] border border-[#DCD6CC] hover:border-[#CC6B49] text-xs font-semibold text-[#2D2B28] flex items-center justify-center gap-2 transition-all shadow-2xs group ${isLoading || isReadingFolder ? 'opacity-50 pointer-events-none cursor-not-allowed' : 'cursor-pointer'}`}
           >
             <Paperclip className="w-4 h-4 text-[#CC6B49] group-hover:scale-110 transition-transform" />
             <span>{t.coworkUploadFilesBtn}</span>
-          </button>
+          </label>
 
-          <button
-            type="button"
+          <label
+            htmlFor={isLoading || isReadingFolder ? undefined : `${inputId}-folder`}
             id="cowork-add-folder-btn"
-            onClick={() => folderInputRef.current?.click()}
-            disabled={isLoading || isReadingFolder}
-            className="py-2.5 px-3 rounded-xl bg-[#FAF0EB] hover:bg-[#F5E5DC] border border-[#E8C2A8] hover:border-[#CC6B49] text-xs font-bold text-[#8C4A32] flex items-center justify-center gap-2 transition-all cursor-pointer shadow-xs group"
+            className={`py-2.5 px-3 rounded-xl bg-[#FAF0EB] hover:bg-[#F5E5DC] border border-[#E8C2A8] hover:border-[#CC6B49] text-xs font-bold text-[#8C4A32] flex items-center justify-center gap-2 transition-all shadow-xs group ${isLoading || isReadingFolder ? 'opacity-50 pointer-events-none cursor-not-allowed' : 'cursor-pointer'}`}
           >
             <FolderPlus className="w-4 h-4 text-[#CC6B49] group-hover:scale-110 transition-transform" />
             <span>{t.coworkUploadFolderBtn}</span>
-          </button>
+          </label>
         </div>
       )}
 

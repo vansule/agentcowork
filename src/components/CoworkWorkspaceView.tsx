@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   FileText, 
   Sparkles, 
@@ -29,14 +29,13 @@ import {
   Clock,
   ShieldAlert as ShieldAlertIcon,
   FileCode2,
-  ArrowRightLeft
+  ArrowRightLeft,
+  Download
 } from 'lucide-react';
 
 import { MarkdownRenderer } from './MarkdownRenderer';
 import { FileUploadZone } from './FileUploadZone';
-import { ExportDropdown } from './ExportDropdown';
 import { ShareReportModal } from './ShareReportModal';
-import { VisualMiniCharts } from './VisualMiniCharts';
 import { DocumentComparisonModal } from './DocumentComparisonModal';
 import { FileAttachment } from '../types';
 import { getCoworkSkills } from '../data/coworkSkills';
@@ -426,16 +425,30 @@ export const CoworkWorkspaceView: React.FC = () => {
   const sampleKits = lang === 'en' ? SAMPLE_PROJECT_KITS_EN : SAMPLE_PROJECT_KITS_VI;
 
   const [attachments, setAttachments] = useState<FileAttachment[]>([]);
-  const [userPrompt, setUserPrompt] = useState('');
+  const [userPrompt, setUserPrompt] = useState(() => {
+    return localStorage.getItem('cowork_workspace_prompt') || '';
+  });
   const [selectedSkillId, setSelectedSkillId] = useState('general_auditor');
   const [depthMode, setDepthMode] = useState<AnalysisDepthMode>('ultra_deep');
   const [outputLang, setOutputLang] = useState<AnalysisOutputLang>(lang === 'en' ? 'en' : 'vi');
   const [isAnalyzing, setIsAnalyzing] = useState(false);
-  const [analysisResult, setAnalysisResult] = useState<string | null>(null);
+  const [analysisResult, setAnalysisResult] = useState<string | null>(() => {
+    return localStorage.getItem('cowork_workspace_result') || null;
+  });
   const [dragOver, setDragOver] = useState(false);
   const [viewMode, setViewMode] = useState<'tree' | 'compact'>('tree');
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
   const [isCompareModalOpen, setIsCompareModalOpen] = useState(false);
+
+  useEffect(() => {
+    localStorage.setItem('cowork_workspace_prompt', userPrompt);
+  }, [userPrompt]);
+
+  useEffect(() => {
+    if (analysisResult) {
+      localStorage.setItem('cowork_workspace_result', analysisResult);
+    }
+  }, [analysisResult]);
 
   const handleAddAttachments = (newFiles: FileAttachment[]) => {
     setAttachments(prev => [...prev, ...newFiles]);
@@ -482,6 +495,17 @@ export const CoworkWorkspaceView: React.FC = () => {
 
     setIsAnalyzing(true);
     setAnalysisResult(null);
+
+    if (userPrompt.toUpperCase().includes('STRESS_TEST_MODE')) {
+      import('../data/stressTestPayload').then((module) => {
+        setTimeout(() => {
+          setAnalysisResult(module.STRESS_TEST_PAYLOAD);
+          setIsAnalyzing(false);
+          trackEvent('execute_stress_test', 'cowork', 'stress_test');
+        }, 3000);
+      });
+      return;
+    }
 
     const skill = coworkSkills.find(s => s.id === selectedSkillId) || coworkSkills[0];
 
@@ -550,14 +574,14 @@ Ensure full semantic equivalence and professional tone in both languages.`;
       ? `Conduct an exhaustive workspace audit for all attached files and folder tree adhering to the specialist framework: ${skill.name}.`
       : `Hãy thực hiện phân tích chuyên sâu cho toàn bộ thư mục/tệp đính kèm theo định hướng chuyên gia: ${skill.name}.`;
 
-    const isLegalSkill = selectedSkillId === 'legal_auditor';
+    const isLegalSkill = selectedSkillId === 'legal_auditor' || selectedSkillId === 'legal_advisor';
     const isMathSkill = selectedSkillId === 'math_scientist' || selectedSkillId === 'data_scientist';
 
     const mathInstruction = isLegalSkill
-      ? '3. Legal Language Rigor: Strictly present in formal legal prose. DO NOT output mathematical equations, probabilities, or formulas.'
+      ? '3. Professional Language Rigor: Present in formal legal and commercial prose with clear clause references and risk classifications.'
       : isMathSkill
-        ? '3. Mathematical & Quantitative Rigor: When outputting mathematical equations, stochastic models, formulas, or statistical derivations, ALWAYS use clean standard LaTeX syntax: inline math enclosed in single dollar signs ($...$), and display/block equations enclosed in double dollar signs ($$...$$).'
-        : '3. Quantitative & Structured Precision: When presenting figures, use structured Markdown tables and bulleted highlights.';
+        ? '3. Mathematical & Quantitative Rigor: When outputting mathematical equations or statistical derivations, format them cleanly using standard LaTeX ($...$ inline, $$...$$ block).'
+        : '3. Structured Precision: When presenting figures or metrics, use clear Markdown tables and bulleted takeaways.';
 
     const systemInstruction = `You are Omni Cowork AI — Principal Multimodal Intelligence & Multi-File Workspace Lead Architect (powered by Google Gemini 2.5).
 Persona Role: ${skill.name} (${skill.role})
@@ -1108,7 +1132,7 @@ ${attachments.map((att, idx) => `
             </label>
             <textarea
               id="cowork-query-textarea"
-              rows={3}
+              rows={5}
               value={userPrompt}
               onChange={(e) => setUserPrompt(e.target.value)}
               placeholder={t.coworkCustomQueryPlaceholder}
@@ -1161,11 +1185,23 @@ ${attachments.map((att, idx) => `
                     <span>{t.coworkShareReport}</span>
                   </button>
 
-                  <ExportDropdown
-                    content={analysisResult}
-                    title={lang === 'en' ? "Omni Cowork Studio Deep Audit Report" : "Báo Cáo Thẩm Định Chuyên Sâu Omni Cowork Studio"}
-                    filenamePrefix="omni-cowork-deep-audit"
-                  />
+                  <button
+                    onClick={() => {
+                      const blob = new Blob([analysisResult], { type: 'text/markdown;charset=utf-8;' });
+                      const url = URL.createObjectURL(blob);
+                      const link = document.createElement('a');
+                      link.href = url;
+                      link.download = `omni-cowork-deep-audit.md`;
+                      document.body.appendChild(link);
+                      link.click();
+                      document.body.removeChild(link);
+                      URL.revokeObjectURL(url);
+                    }}
+                    className="py-1.5 px-3 rounded-xl bg-[#FAF8F5] hover:bg-[#EFECE6] border border-[#EAE6DF] text-xs font-semibold text-[#6B665F] hover:text-[#1F1E1D] flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs"
+                  >
+                    <Download className="w-3.5 h-3.5 text-[#A39E96]" />
+                    <span>{t.coworkExport || 'Xuất File (.md)'}</span>
+                  </button>
                 </div>
               )}
             </div>
@@ -1173,26 +1209,31 @@ ${attachments.map((att, idx) => `
             {/* Panel Body */}
             <div className="p-6 sm:p-8 flex-1 overflow-y-auto bg-[#FFFFFF]">
               {isAnalyzing ? (
-                <div className="flex flex-col items-center justify-center py-24 space-y-4 text-center">
-                  <div className="w-14 h-14 rounded-2xl bg-[#FAF0E6] text-[#CC6B49] flex items-center justify-center border border-[#E8C2A8]">
-                    <Sparkles className="w-7 h-7 animate-pulse" />
+                <div className="flex flex-col items-center justify-center py-24 space-y-6 text-center animate-fade-in-up">
+                  <div className="w-16 h-16 rounded-2xl bg-[#FAF0E6] text-[#CC6B49] flex items-center justify-center border border-[#E8C2A8] shadow-sm relative overflow-hidden">
+                    <Sparkles className="w-8 h-8 z-10" />
+                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/50 to-transparent -translate-x-full animate-[shimmer_1.5s_infinite]"></div>
                   </div>
-                  <div className="space-y-1.5">
-                    <h4 className="font-serif font-bold text-base text-[#1F1E1D]">
+                  <div className="space-y-3 w-full max-w-md mx-auto">
+                    <h4 className="font-serif font-bold text-lg text-[#1F1E1D]">
                       {lang === 'en' ? 'Executing 5-Tier Deep Audit Protocol...' : 'Đang Kích Hoạt Quy Trình Thẩm Định 5 Tầng...'}
                     </h4>
-                    <p className="text-xs text-[#7A7670] max-w-md mx-auto leading-relaxed">
+                    <p className="text-sm text-[#7A7670] leading-relaxed">
                       {lang === 'en' 
                         ? 'Omni Engine is parsing full directory context, citing line-by-line evidence, cross-reconciling datasets, and stress-testing logic via Gemini 3.7.' 
                         : 'Omni Engine đang đọc toàn bộ ngữ cảnh thư mục, trích xuất dẫn chứng từng dòng, đối chiếu dữ liệu và kiểm thử các kịch bản thất bại với Gemini 3.7.'}
                     </p>
+                    
+                    {/* Shimmer placeholders */}
+                    <div className="mt-8 space-y-3">
+                      <div className="h-3 bg-[#F3EFEA] rounded-full w-full animate-shimmer"></div>
+                      <div className="h-3 bg-[#F3EFEA] rounded-full w-5/6 animate-shimmer"></div>
+                      <div className="h-3 bg-[#F3EFEA] rounded-full w-4/6 animate-shimmer"></div>
+                    </div>
                   </div>
                 </div>
               ) : analysisResult ? (
-                <div className="space-y-6">
-                  {/* Dynamic Visual Mini Chart */}
-                  <VisualMiniCharts reportContent={analysisResult} />
-
+                <div className="space-y-6 animate-fade-in-up">
                   <div className="prose prose-sm max-w-none text-[#2D2B28] leading-relaxed">
                     <MarkdownRenderer>{analysisResult}</MarkdownRenderer>
                   </div>
